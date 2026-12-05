@@ -3,16 +3,10 @@ import React from "react";
 import Image from "next/image";
 import LeftImg from "../../../../../components/Images/digtialabout1.png";
 import RightImg from "../../../../../components/Images/digitalabout2.png";
-import { Montserrat } from "next/font/google";
 
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
 function Framework() {
   return (
-    <section className={`${montserrat.className} relative pt-5 overflow-hidden`}>
+    <section className="font-montserrat relative pt-5 overflow-hidden">
       {/* GREEN SHADOW */}
       
       <div className=" relative max-w-7xl mx-auto px-6 py-20">

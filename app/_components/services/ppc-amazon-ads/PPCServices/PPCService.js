@@ -4,12 +4,6 @@ import Angular from "../../../../../components/Images/icon1.png";
 import MicrosoftIcon from "../../../../../components/Images/icon2.png";
 import GoogleAdsIcon from "../../../../../components/Images/icon3.png";
 import Shoping from '../../../../../components/Images/icon4.png';
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-    subsets: ["latin"],
-    weight: ["300", "400", "500", "600", "700"],
-});
 
 const PPCServices = () => {
   const cards = [
@@ -36,7 +30,7 @@ const PPCServices = () => {
   ];
 
   return (
-    <section className={`${montserrat.className} py-6 px-6 bg-white font-sans`}>
+    <section className="font-montserrat py-6 px-6 bg-white font-sans">
       <div className="max-w-[1280px] mx-auto">
                 {/* Tag */}
                 <div className="inline-block bg-[#262323] text-white px-6 py-2 rounded-sm mb-6 shadow-[4px_4px_0px_#41B349]">

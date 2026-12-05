@@ -55,6 +55,13 @@
   }
 }
 
+:root {
+  --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
 .font-jakarta {
   font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
 }

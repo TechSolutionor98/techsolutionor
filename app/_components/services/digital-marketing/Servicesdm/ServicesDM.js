@@ -2,14 +2,7 @@ import React from 'react'
 import Image from "next/image";
 import CardImg from "../../../../../components/Images/service1.png"; 
 import CardImg2 from "../../../../../components/Images/service2.png"; 
-import CardImg3 from "../../../../../components/Images/service3.png"; 
-import { Montserrat } from "next/font/google";
-
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
+import CardImg3 from "../../../../../components/Images/service3.png";
 
 const ServicesDM = () => {
 
@@ -44,7 +37,7 @@ const ServicesDM = () => {
       </h2>
 
       {/* Cards */}
-      <div className={`${montserrat.className} grid grid-cols-1 md:grid-cols-3 gap-0 max-w-7xl mx-auto`}>
+      <div className="font-montserrat grid grid-cols-1 md:grid-cols-3 gap-0 max-w-7xl mx-auto">
         {cards.map((card, idx) => (
           <div
             key={idx}
