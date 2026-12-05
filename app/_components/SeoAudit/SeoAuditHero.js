@@ -41,9 +41,6 @@ const SeoAuditHero = ({ cmsContent }) => {
         />
       </div>
 
-      {/* Subtle Top-Right Ambient Glow */}
-      <div className="absolute top-0 right-1/4 w-[450px] h-[300px] bg-[#36963D]/5 rounded-full blur-[120px] pointer-events-none" />
-
       <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 md:px-10 flex flex-col md:flex-row items-center justify-between w-full gap-10 md:gap-14">
         {/* Left Content */}
         <div className="w-full md:w-1/2 text-left">
