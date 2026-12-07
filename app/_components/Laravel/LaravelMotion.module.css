@@ -1,0 +1,109 @@
+﻿.reel {
+  --frame-width: clamp(44px, 9.25cqw, 112px);
+  position: relative;
+  container-type: inline-size;
+  min-height: clamp(160px, 18vw + 16px, 254px);
+  overflow: hidden;
+  overflow: clip;
+  background: #fff;
+}
+
+.entryLane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  perspective: clamp(850px, 160cqw, 2100px);
+  perspective-origin: 50% 49%;
+}
+
+.orbitAxis {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.orbitTile {
+  position: absolute;
+  top: calc(var(--frame-width) * -0.375);
+  left: calc(var(--frame-width) / -2);
+  width: var(--frame-width);
+  height: calc(var(--frame-width) * 0.75);
+  transform-style: preserve-3d;
+}
+
+.reelImage,
+.rearTint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(22 67 38 / 16%);
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(17 24 21 / 15%);
+}
+
+.rearTint {
+  transform: rotateY(180deg) translateZ(0.5px);
+  backface-visibility: hidden;
+  border-color: rgb(22 67 38 / 12%);
+  background: rgb(255 255 255 / 42%);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-laravel-reveal="entered"] > section > :first-child,
+  .hero[data-laravel-reveal="entered"] > section > :last-child > * {
+    animation: section-reveal 400ms ease-out backwards;
+  }
+
+  .hero[data-laravel-reveal="entered"] > section > :last-child > :nth-child(2) {
+    animation-delay: 35ms;
+  }
+
+  .hero[data-laravel-reveal="entered"] > section > :last-child > :nth-child(3) {
+    animation-delay: 65ms;
+  }
+
+  .hero[data-laravel-reveal="entered"] > section > :last-child > :nth-child(4) {
+    animation-delay: 95ms;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero canvas {
+    display: none;
+  }
+
+  .hero :where(*, *::before, *::after),
+  .section :where(*, *::before, *::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .entryLane {
+    transform: none !important;
+  }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0.62;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

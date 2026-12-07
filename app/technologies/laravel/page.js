@@ -4,6 +4,8 @@ import Framework from '../../_components/Laravel/Framework/Framework';
 import LaravelCards from '../../_components/Laravel/LaravelCards/LaravelCards';
 import Advantages from '../../_components/Laravel/Advantages/Advantages';
 import TechFAQS from '../../_components/Laravel/TechFAQS/TechFAQS';
+import LaravelRequestLifecycle from '../../_components/Laravel/LaravelRequestLifecycle';
+import LaravelReveal from '../../_components/Laravel/LaravelReveal';
 import { getCmsData, generateCmsMetadata } from '@/lib/cms-fetch';
 import CmsJsonLd from '@/components/CmsJsonLd';
 
@@ -26,11 +28,24 @@ export default async function LaravelPage() {
   return (
     <div>
       <CmsJsonLd path="/technologies/laravel" />
-      <LaravelBanner cmsContent={cmsContent} />
-      <Framework cmsContent={cmsContent} />
-      <LaravelCards cmsContent={cmsContent} />
-      <Advantages cmsContent={cmsContent} />
-      <TechFAQS cmsContent={cmsContent} />
+      <LaravelReveal hero>
+        <LaravelBanner cmsContent={cmsContent} />
+      </LaravelReveal>
+      <LaravelReveal>
+        <Framework cmsContent={cmsContent} />
+      </LaravelReveal>
+      <LaravelReveal>
+        <LaravelCards cmsContent={cmsContent} />
+      </LaravelReveal>
+      <LaravelReveal>
+        <LaravelRequestLifecycle />
+      </LaravelReveal>
+      <LaravelReveal className="[&>section]:pt-0">
+        <Advantages cmsContent={cmsContent} />
+      </LaravelReveal>
+      <LaravelReveal>
+        <TechFAQS cmsContent={cmsContent} />
+      </LaravelReveal>
     </div>
   );
 }
