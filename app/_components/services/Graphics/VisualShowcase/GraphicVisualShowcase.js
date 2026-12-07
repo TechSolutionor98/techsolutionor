@@ -1,11 +1,12 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useQuote } from "@/app/_context/QuoteContext";
-import { HighlightWord, SectionHeading } from "@/components/Typography";
+import { HighlightWord, SectionBadge, SectionHeading } from "@/components/Typography";
+import GraphicReveal from "../GraphicReveal";
 
 const SLIDES = [
   {
@@ -31,15 +32,17 @@ const SLIDES = [
   },
 ];
 
-const CONTROL_STYLE = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300";
+const CONTROL_STYLE = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-[#90D78E] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#90D78E]";
 
 export default function GraphicVisualShowcase() {
   const { openQuote } = useQuote();
+  const carouselRef = useRef(null);
+  const isVisible = useInView(carouselRef, { amount: 0.2 });
   const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
-  const isRotating = isPlaying && !reducedMotion && !isHovered;
+  const isRotating = isPlaying && isVisible && !reducedMotion && !isHovered;
   const slide = SLIDES[activeIndex];
 
   useEffect(() => {
@@ -60,12 +63,11 @@ export default function GraphicVisualShowcase() {
   return (
     <section aria-labelledby="visual-showcase-heading" className="bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-col items-start justify-between gap-5 sm:mb-8 lg:flex-row lg:items-end">
+        <GraphicReveal className="mb-7 flex flex-col items-start justify-between gap-5 sm:mb-8 lg:flex-row lg:items-end">
           <div className="min-w-0">
-            <p className="mb-3 flex items-center gap-2.5 font-jakarta text-xs font-bold uppercase tracking-[0.15em] text-brand-800">
-              <span aria-hidden="true" className="size-2 rounded-full bg-brand-600" />
+            <SectionBadge as="p" pulse={false} className="mb-3 text-[#247529]!">
               Live Design Showcase
-            </p>
+            </SectionBadge>
             <SectionHeading id="visual-showcase-heading" className="text-balance">
               UI/UX &amp; Creative{" "}
               <HighlightWord className="text-[#247529]!">Work In Motion.</HighlightWord>
@@ -75,14 +77,15 @@ export default function GraphicVisualShowcase() {
           <button
             type="button"
             onClick={openQuote}
-            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-[#0d0f12] px-5 py-2.5 font-jakarta text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-700"
+            className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-[#247529] px-5 py-2.5 font-jakarta text-sm font-bold text-white transition-colors hover:bg-[#1c6022] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#247529]"
           >
             Start Your Design Project
-            <ArrowUpRight aria-hidden="true" className="size-4 text-brand-300" />
+            <ArrowUpRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
           </button>
-        </div>
+        </GraphicReveal>
 
-        <div
+        <GraphicReveal
+          delay={0.06}
           role="group"
           aria-roledescription="carousel"
           aria-label="Featured design concepts"
@@ -93,31 +96,33 @@ export default function GraphicVisualShowcase() {
               setIsPlaying(false);
             }
           }}
-          className="grid overflow-hidden rounded-3xl bg-[#101711] p-2.5 shadow-soft sm:p-3 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
+          className="grid overflow-hidden rounded-3xl border border-[#41B349]/20 bg-[#0D0F12] p-2.5 shadow-soft sm:p-3 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
         >
-          <div id="graphic-showcase-image" className="relative isolate aspect-[3/2] overflow-hidden rounded-2xl bg-[#28362a]">
-            <motion.div
-              key={slide.image}
-              initial={reducedMotion || activeIndex === 0 ? false : { opacity: 0.55, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                sizes="(min-width: 1280px) 750px, (min-width: 1024px) 60vw, (min-width: 640px) calc(100vw - 72px), calc(100vw - 52px)"
-                className="object-cover"
-              />
-            </motion.div>
+          <div ref={carouselRef} id="graphic-showcase-image" className="relative isolate aspect-[3/2] overflow-hidden rounded-2xl bg-[#28362a]">
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={slide.image}
+                initial={reducedMotion ? false : { opacity: 0.55, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: reducedMotion ? 0 : 0.35, ease: "easeOut" }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  sizes="(min-width: 1280px) 750px, (min-width: 1024px) 60vw, (min-width: 640px) calc(100vw - 72px), calc(100vw - 52px)"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="flex min-w-0 flex-col justify-center gap-5 px-3.5 pb-3.5 pt-5 text-white sm:gap-6 sm:px-6 sm:pb-5 lg:px-6 lg:py-5 xl:px-8">
             <div aria-live={isPlaying ? "off" : "polite"} aria-atomic="true" className="sm:min-h-24">
-              <p className="font-jakarta text-xs font-bold uppercase tracking-[0.13em] text-brand-300">{slide.label}</p>
+              <p className="font-jakarta text-xs font-bold uppercase tracking-[0.13em] text-[#90D78E]">{slide.label}</p>
               <h3 className="mt-2 font-display text-2xl uppercase leading-tight sm:text-3xl xl:text-4xl">{slide.title}</h3>
-              <p className="mt-2 max-w-[38ch] font-jakarta text-base leading-relaxed text-[#c9d5cb]">{slide.description}</p>
+              <p className="mt-2 max-w-[38ch] font-jakarta text-base leading-relaxed text-slate-300">{slide.description}</p>
             </div>
 
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Choose a design concept">
@@ -128,7 +133,7 @@ export default function GraphicVisualShowcase() {
                   aria-pressed={index === activeIndex}
                   aria-controls="graphic-showcase-image"
                   onClick={() => selectSlide(index)}
-                  className="flex min-w-0 cursor-pointer flex-col gap-1.5 rounded-xl border border-white/20 p-1.5 text-left text-[#c9d5cb] transition-colors hover:border-white/40 aria-pressed:border-brand-300 aria-pressed:bg-brand-300/10 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
+                  className="flex min-w-0 cursor-pointer flex-col gap-1.5 rounded-xl border border-white/20 p-1.5 text-left text-slate-300 transition-colors hover:border-white/40 aria-pressed:border-[#90D78E] aria-pressed:bg-[#41B349]/15 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#90D78E]"
                 >
                   <span className="relative block aspect-[3/2] w-full overflow-hidden rounded-md bg-[#28362a]">
                     <Image src={item.image} alt="" fill sizes="(min-width: 1280px) 115px, (min-width: 1024px) 9vw, calc((100vw - 100px) / 3)" className="object-cover" />
@@ -139,7 +144,7 @@ export default function GraphicVisualShowcase() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-4">
-              <p className="font-jakarta text-sm font-semibold tabular-nums text-[#c9d5cb]">
+              <p className="font-jakarta text-sm font-semibold tabular-nums text-slate-300">
                 <span className="text-white">{activeIndex + 1}</span> / {SLIDES.length}
               </p>
               <div className="flex items-center gap-2">
@@ -160,7 +165,7 @@ export default function GraphicVisualShowcase() {
               </div>
             </div>
           </div>
-        </div>
+        </GraphicReveal>
       </div>
     </section>
   );

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { HighlightWord, SectionHeading } from "@/components/Typography";
+import { HighlightWord, SectionBadge, SectionHeading } from "@/components/Typography";
+import GraphicReveal from "../GraphicReveal";
 
 const ITEMS = [
   {
@@ -50,17 +51,17 @@ export default function GraphicGalleryMotion() {
   const items = category === "All" ? ITEMS : ITEMS.filter((item) => item.category === category);
 
   return (
-    <section aria-labelledby="graphic-gallery-heading" className="border-y border-brand-900/10 bg-[#f4f7f2] py-14 sm:py-20">
+    <section aria-labelledby="graphic-gallery-heading" className="border-y border-[#2E8234]/10 bg-[#41B349]/[0.045] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="border-b border-brand-900/15 pb-5 sm:pb-6">
-          <p className="mb-3 font-jakarta text-xs font-bold uppercase tracking-[0.15em] text-brand-800">
+        <GraphicReveal className="border-b border-[#2E8234]/20 pb-5 sm:pb-6">
+          <SectionBadge as="p" pulse={false} className="mb-3 text-[#247529]!">
             Visual Design Gallery
-          </p>
+          </SectionBadge>
           <SectionHeading id="graphic-gallery-heading" className="text-balance">
             Crafted Visuals &amp;{" "}
             <HighlightWord className="text-[#247529]!">Interfaces.</HighlightWord>
           </SectionHeading>
-        </div>
+        </GraphicReveal>
 
         <div className="my-5 flex flex-wrap gap-2 sm:my-6" role="group" aria-label="Filter design gallery">
           {CATEGORIES.map((option) => (
@@ -70,7 +71,7 @@ export default function GraphicGalleryMotion() {
               aria-pressed={category === option}
               aria-controls="graphic-gallery-items"
               onClick={() => setCategory(option)}
-              className="min-h-11 cursor-pointer rounded-full border border-brand-900/20 bg-white px-4 py-2 font-jakarta text-sm font-semibold text-brand-950 transition-colors hover:border-brand-700 hover:bg-brand-50 aria-pressed:border-brand-950 aria-pressed:bg-brand-950 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+              className="min-h-11 cursor-pointer rounded-full border border-[#2E8234]/20 bg-white px-4 py-2 font-jakarta text-sm font-semibold text-[#247529] transition-colors hover:border-[#2E8234] hover:bg-[#41B349]/5 aria-pressed:border-[#247529] aria-pressed:bg-[#247529] aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#247529]"
             >
               {option}
             </button>
@@ -79,9 +80,9 @@ export default function GraphicGalleryMotion() {
 
         <p role="status" className="sr-only">{items.length} {items.length === 1 ? "design" : "designs"} shown</p>
         <ul id="graphic-gallery-items" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {items.map((item) => (
-            <li key={item.image}>
-              <article className="group flex h-full flex-col rounded-2xl border border-brand-900/15 bg-white p-2.5">
+          {items.map((item, index) => (
+            <GraphicReveal as="li" key={item.image} delay={(index % 3) * 0.05}>
+              <article className="group flex h-full flex-col rounded-2xl border border-[#2E8234]/15 bg-white p-2.5">
                 <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-brand-100">
                   <Image
                     src={item.image}
@@ -92,13 +93,13 @@ export default function GraphicGalleryMotion() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-center px-2.5 pb-2 pt-3.5 sm:px-3 sm:pb-3 sm:pt-4">
-                  <p className="font-jakarta text-xs font-bold uppercase tracking-[0.1em] text-brand-800">{item.category}</p>
+                  <p className="font-jakarta text-xs font-bold uppercase tracking-[0.1em] text-[#247529]">{item.category}</p>
                   <h3 className="mt-1 font-display text-xl uppercase leading-snug text-[#0d0f12] sm:text-[22px]">
                     {item.title}
                   </h3>
                 </div>
               </article>
-            </li>
+            </GraphicReveal>
           ))}
         </ul>
       </div>
