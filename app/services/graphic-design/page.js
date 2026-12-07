@@ -1,5 +1,7 @@
 import React from 'react';
 import GraphicBanner from '../../_components/services/Graphics/Banner/GraphicBanner';
+import GraphicVisualShowcase from '../../_components/services/Graphics/VisualShowcase/GraphicVisualShowcase';
+import GraphicGalleryMotion from '../../_components/services/Graphics/Gallery/GraphicGalleryMotion';
 import TechnologiesBook from '@/app/_components/services/common/TechnologiesBook/TechnologiesBook';
 import CommonWhyChoose from '@/app/_components/services/common/WhyChoose/CommonWhyChoose';
 import CommonKeyFeatures from '@/app/_components/services/common/KeyFeatures/CommonKeyFeatures';
@@ -30,8 +32,10 @@ export default async function GraphicDesignPage() {
     <div>
       <CmsJsonLd path="/services/graphic-design" />
       <GraphicBanner cmsContent={cmsContent} />
+      <GraphicVisualShowcase />
       <CommonWhyChoose serviceKey="graphic-design" cmsContent={cmsContent} />
       <CommonKeyFeatures serviceKey="graphic-design" cmsContent={cmsContent} />
+      <GraphicGalleryMotion />
       <CommonStruggling serviceKey="graphic-design" cmsContent={cmsContent} />
       <CommonServices serviceKey="graphic-design" cmsContent={cmsContent} />
       <TechnologiesBook serviceKey="graphic-design" bgColor="#FFFFFF" cmsContent={cmsContent} />
