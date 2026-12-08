@@ -1,11 +1,16 @@
-﻿.reel {
+.pageContent {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+
+.reel {
   --frame-width: clamp(44px, 9.25cqw, 112px);
   position: relative;
   container-type: inline-size;
   min-height: clamp(160px, 18vw + 16px, 254px);
   overflow: hidden;
   overflow: clip;
-  background: #fff;
 }
 
 .entryLane {

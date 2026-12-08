@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { Database, ListChecks, MailCheck, Route } from "lucide-react";
+import { LayoutDashboard, Plug, ShoppingCart, Workflow } from "lucide-react";
 import { HighlightWord, SectionHeading } from "@/components/Typography";
 import checkoutArtwork from "@/public/images/laravel/checkout-route.webp";
 import validationArtwork from "@/public/images/laravel/order-validation.webp";
@@ -48,26 +48,26 @@ const STRIP_SPEED = 0.68;
 const RING_SPEED = 0.46;
 const START_RAMP_SECONDS = 0.55;
 const BEND_DURATION_SECONDS = 2.8;
-const CHECKOUT_STEPS = [
+const LARAVEL_SERVICES = [
   {
-    title: "Routing",
-    description: "Send the checkout request to the order controller.",
-    icon: Route,
+    title: "Online stores",
+    description: "Give shoppers a clear path from browsing products to placing an order.",
+    icon: ShoppingCart,
   },
   {
-    title: "Form Requests",
-    description: "Check product IDs and quantities before saving the order.",
-    icon: ListChecks,
+    title: "Business portals",
+    description: "Give customers and staff one place to manage accounts, orders, and requests.",
+    icon: LayoutDashboard,
   },
   {
-    title: "Database transactions",
-    description: "Commit the order and its line items together.",
-    icon: Database,
+    title: "API integrations",
+    description: "Connect payment providers and the business tools your team already uses.",
+    icon: Plug,
   },
   {
-    title: "Queues",
-    description: "Queue the confirmation email after the order commits.",
-    icon: MailCheck,
+    title: "Workflow automation",
+    description: "Send confirmations and status updates automatically to reduce manual follow-up.",
+    icon: Workflow,
   },
 ];
 
@@ -188,21 +188,14 @@ export default function LaravelRequestLifecycle() {
   }, [hasEntered, isInView, isPlaying, isRing, reducedMotion]);
 
   return (
-    <section aria-labelledby="laravel-request-lifecycle" className="bg-white pt-14 pb-12 sm:pt-20 sm:pb-14">
+    <section aria-labelledby="laravel-request-lifecycle" className="bg-white py-14 sm:py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-9 flex flex-col gap-4 sm:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-          <div className="min-w-0">
-            <SectionHeading id="laravel-request-lifecycle" className="scroll-mt-28">
-              How Laravel{" "}
-              <HighlightWord className="text-[#247529]!">Processes Orders.</HighlightWord>
-            </SectionHeading>
-          </div>
-          <p className="max-w-md font-jakarta text-base leading-relaxed text-muted-strong max-sm:pr-10 lg:max-w-[30ch] lg:shrink-0">
-            Follow a sample checkout from the first API request to a queued confirmation email.
-          </p>
-        </div>
+        <SectionHeading id="laravel-request-lifecycle" className="mb-9 scroll-mt-28 text-center sm:mb-12">
+          Innovation{" "}
+          <HighlightWord className="text-[#247529]!">in Motion</HighlightWord>
+        </SectionHeading>
 
-        <div className="relative overflow-hidden rounded-3xl bg-white">
+        <div className="relative overflow-hidden rounded-3xl">
           <div id="laravel-visual-reel" ref={reelRef} aria-hidden="true" className={styles.reel}>
             <motion.div style={{ x: entryX }} className={styles.entryLane}>
               <div className={styles.camera}>
@@ -225,16 +218,15 @@ export default function LaravelRequestLifecycle() {
 
         <div className="mt-9 grid gap-6 max-sm:pr-10 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] lg:gap-10">
           <div>
-            <h3 id="laravel-checkout-steps" className="font-display text-xl uppercase leading-tight text-[#0D0F12] sm:text-2xl">
-              Inside the checkout
+            <h3 id="laravel-showcase-services" className="font-display text-xl uppercase leading-tight text-[#0D0F12] sm:text-2xl">
+              What We Build with Laravel
             </h3>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-brand-50 px-2.5 py-1.5 font-mono text-xs text-brand-950">
-              <span className="font-bold text-[#247529]">POST</span>
-              <code>/api/orders</code>
+            <p className="mt-2 max-w-sm font-jakarta text-sm leading-relaxed text-muted-strong">
+              The reel shows an online store example. We build Laravel applications around how your business works.
             </p>
           </div>
-          <ol role="list" aria-labelledby="laravel-checkout-steps" className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4">
-            {CHECKOUT_STEPS.map(({ icon: Icon, title, description }) => (
+          <ul role="list" aria-labelledby="laravel-showcase-services" className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4">
+            {LARAVEL_SERVICES.map(({ icon: Icon, title, description }) => (
               <li key={title} className="min-w-0">
                 <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-[#247529]" aria-hidden="true">
                   <Icon className="size-4" />
@@ -243,7 +235,7 @@ export default function LaravelRequestLifecycle() {
                 <p className="mt-1 max-w-[28ch] font-jakarta text-sm leading-relaxed text-muted-strong">{description}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>
