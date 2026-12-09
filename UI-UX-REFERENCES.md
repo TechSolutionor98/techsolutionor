@@ -1,0 +1,17 @@
+# UI/UX references
+
+Reviewed December 9, 2026. The notes draw on Reely's Creative Ads page and homepage. The Creative Ads page was inspected in Chrome at desktop and mobile sizes. [Reely Creative Ads](https://www.reely.studio/creative-ads/) · [Reely homepage](https://reely.studio/)
+
+## Patterns to keep for future technology pages
+
+- **Media immediately after the opening copy.** Reely places a dense strip of portrait videos beneath a centered Anton headline. At 1440px the strip shows roughly seven frames, including cropped edges. The frames are tightly spaced, turned slightly in perspective, and captioned individually. A small drag cue sits below the strip. Mobile preserves the tightly spaced composition with fewer frames in view. [Creative Ads opening](https://www.reely.studio/creative-ads/)
+- **A visual that changes as the explanation progresses.** The ad-fatigue story uses a shared account visual and four short beats that move from the initial symptom to the proposed solution. The pattern suits a staged data pipeline, rendering lifecycle, or error-recovery walkthrough. Keep the visual anchored so the reader can see what changed at each step. [Creative Ads problem and solution](https://www.reely.studio/creative-ads/)
+- **Process explained through tangible artifacts.** The Creative Ads process follows research, planning, production, and iteration. The homepage supplies a concrete artifact for each of its shorter stages, including a plan selector, a request queue, and a delivered output. For a technology page, show one relevant artifact per stage, such as an API payload, a running job, or a deployment preview. [Creative Ads process](https://www.reely.studio/creative-ads/) · [Reely homepage](https://reely.studio/)
+- **Portfolio browsing by meaningful category.** The work gallery groups examples by media type and shows the number of pieces in each group. Filters can help when a future page has several examples in each category. Choose categories that match what readers are comparing and give each visual enough space to demonstrate its purpose. [Creative Ads portfolio](https://www.reely.studio/creative-ads/)
+- **Vary the type of visual with the subject.** The homepage uses ad compositions, a website on a laptop, packaging photography, and a 3D render for different services. Apply the same principle to technology pages by matching the form of the artifact to the claim. A device mockup can communicate responsive UI, while an architecture diagram or task timeline can explain backend behavior. [Reely services gallery](https://reely.studio/)
+
+## Applied to React
+
+The React gallery uses the reference’s density, narrow image proportions, and restrained controls. A light field and dark-green heading tie the section to the technology page. Image heights and offsets vary slightly to create a shallow arc, with a dark analytics screen near the center.
+
+The built-in image generator used individual briefs for eight portrait product scenes. The order dashboard uses a powder-blue backdrop, the account portal uses ivory travertine, and the laptop intake uses a clay studio. The analytics panel uses a matte-black monitor and periwinkle backdrop, followed by lilac mobile booking, warm yellow desktop billing, a slate dispatch handset, and a rose-gray component-library tablet. Each brief called for believable devices and a legible focal interface at gallery size. [Gallery mockups](public/technologies/react-gallery/studio/)
