@@ -6,6 +6,8 @@
   --paper: #f9faf7;
   --panel-width: clamp(8.625rem, 39vw, 10.5rem);
   --panel-height: clamp(12.5rem, 53vw, 14rem);
+  --curve-angle: 5deg;
+  --curve-depth: 14px;
   --ease: cubic-bezier(.2, .7, .25, 1);
   padding-block: clamp(1.875rem, 2.65vw, 2.625rem) clamp(1.125rem, 1.75vw, 1.625rem);
   background: var(--paper);
@@ -58,6 +60,7 @@
 }
 
 .track {
+  position: relative;
   display: flex;
   align-items: start;
   inline-size: max-content;
@@ -146,13 +149,24 @@
   border-radius: .4375rem;
   box-shadow: 0 .625rem 1rem -.625rem rgb(25 43 31 / .28);
   transform: perspective(55rem) rotateY(var(--turn)) rotateZ(var(--roll));
-  transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+  transition: translate 320ms var(--ease), box-shadow 320ms var(--ease);
 }
 
 .picture img {
   object-fit: cover;
   transition: transform 420ms var(--ease);
 }
+
+.picture[data-fit-screen]::before {
+  position: absolute;
+  inset: 0;
+  background: var(--screen-backdrop, none) center / cover no-repeat;
+  filter: blur(7px);
+  transform: scale(1.12);
+  content: "";
+}
+
+.picture[data-fit-screen] img { object-fit: contain; }
 
 .panel figcaption {
   margin-block-start: .625rem;
@@ -226,6 +240,8 @@
   .section {
     --panel-width: 10.625rem;
     --panel-height: 15.5rem;
+    --curve-angle: 9deg;
+    --curve-depth: 28px;
   }
 
   .shelf { padding-inline: max(3.375rem, 3.95vw); }
@@ -235,6 +251,8 @@
   .section {
     --panel-width: clamp(9.5rem, 12.35vw, 12.25rem);
     --panel-height: clamp(15.5rem, 18.95vw, 17.375rem);
+    --curve-angle: 14deg;
+    --curve-depth: 42px;
   }
 }
 
@@ -248,13 +266,22 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .rail:not([data-dragging]) .panel:hover .picture {
     box-shadow: 0 .875rem 1.25rem -.7rem rgb(25 43 31 / .34);
-    transform: perspective(55rem) translateY(-.25rem);
+    translate: 0 -.25rem;
   }
 
-  .rail:not([data-dragging]) .panel:hover img { transform: scale(1.035); }
+  .rail:not([data-dragging]) .panel:hover .picture:not([data-fit-screen]) img { transform: scale(1.035); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .rail[data-curved] .picture {
+    --recess: calc(var(--curve-position) * var(--curve-position) - 1);
+    transform:
+      perspective(72rem)
+      translateZ(calc(var(--curve-depth) * var(--recess)))
+      rotateY(calc(var(--curve-angle) * var(--curve-position)))
+      rotateZ(var(--roll));
+  }
+
   .section[data-revealed] .frame { animation: settle 400ms var(--ease) both; }
   .section[data-revealed] .panel:nth-child(2n) .frame { animation-delay: 45ms; }
   .section[data-revealed] .panel:nth-child(3n) .frame { animation-delay: 80ms; }
