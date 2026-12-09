@@ -6,11 +6,21 @@
 
 .reel {
   --frame-width: clamp(44px, 9.25cqw, 112px);
+  --edge-fade: clamp(14px, 3.5vw, 46px);
   position: relative;
   container-type: inline-size;
   min-height: clamp(160px, 18vw + 16px, 254px);
   overflow: hidden;
   overflow: clip;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 55%) calc(var(--edge-fade) * 0.45),
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    rgb(0 0 0 / 55%) calc(100% - var(--edge-fade) * 0.45),
+    transparent
+  );
 }
 
 .entryLane {

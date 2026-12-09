@@ -2,6 +2,7 @@ import React from 'react';
 import JavaBanner from '../../_components/Js/JavaBanner/JavaBanner';
 import JsFramework from '../../_components/Js/JsFramework/JsFramework';
 import JsCards from '../../_components/Js/JsCards/JsCards';
+import JavaScriptDemo from '../../_components/Js/JavaScriptDemo';
 import JsAdvantages from '../../_components/Js/JsAdvantages/JsAdvantages';
 import JsHireUs from '../../_components/Js/HireUs/JsHireUs';
 import JsFAQ from '../../_components/Js/JsFAQ/JsFAQ';
@@ -30,6 +31,7 @@ export default async function JavascriptPage() {
       <JavaBanner cmsContent={cmsContent} />
       <JsFramework cmsContent={cmsContent} />
       <JsCards cmsContent={cmsContent} />
+      <JavaScriptDemo />
       <JsAdvantages cmsContent={cmsContent} />
       <JsHireUs cmsContent={cmsContent} />
       <JsFAQ cmsContent={cmsContent} />

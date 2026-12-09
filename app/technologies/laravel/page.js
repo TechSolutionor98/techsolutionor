@@ -6,6 +6,8 @@ import Advantages from '../../_components/Laravel/Advantages/Advantages';
 import TechFAQS from '../../_components/Laravel/TechFAQS/TechFAQS';
 import LaravelRequestLifecycle from '../../_components/Laravel/LaravelRequestLifecycle';
 import LaravelReveal from '../../_components/Laravel/LaravelReveal';
+import { LaravelDevelopmentProcess, LaravelDevelopmentServices } from '../../_components/Laravel/LaravelServiceSections';
+import LaravelProjectCTA from '../../_components/Laravel/LaravelProjectCTA';
 import styles from '../../_components/Laravel/LaravelMotion.module.css';
 import { getCmsData, generateCmsMetadata } from '@/lib/cms-fetch';
 import CmsJsonLd from '@/components/CmsJsonLd';
@@ -36,6 +38,9 @@ export default async function LaravelPage() {
         <LaravelReveal>
           <Framework cmsContent={cmsContent} />
         </LaravelReveal>
+        <LaravelReveal>
+          <LaravelDevelopmentServices />
+        </LaravelReveal>
         <LaravelReveal className="[&>section]:pb-0">
           <LaravelCards cmsContent={cmsContent} />
         </LaravelReveal>
@@ -46,7 +51,13 @@ export default async function LaravelPage() {
           <Advantages cmsContent={cmsContent} />
         </LaravelReveal>
         <LaravelReveal>
+          <LaravelDevelopmentProcess />
+        </LaravelReveal>
+        <LaravelReveal>
           <TechFAQS cmsContent={cmsContent} />
+        </LaravelReveal>
+        <LaravelReveal>
+          <LaravelProjectCTA />
         </LaravelReveal>
       </div>
     </div>
