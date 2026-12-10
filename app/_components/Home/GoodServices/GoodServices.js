@@ -20,7 +20,7 @@ const HoneycombPatternLeft = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g stroke="#41B349" strokeWidth="1.5" strokeOpacity="0.35">
+    <g className="gs-hex-lines" stroke="#41B349" strokeWidth="1.5" strokeOpacity="0.35">
       <polygon points="50,50 90,25 130,50 130,100 90,125 50,100" />
       <polygon points="130,50 170,25 210,50 210,100 170,125 130,100" />
       <polygon points="10,125 50,100 90,125 90,175 50,200 10,175" />
@@ -48,7 +48,7 @@ const HoneycombPatternRight = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g stroke="#41B349" strokeWidth="1.5" strokeOpacity="0.35">
+    <g className="gs-hex-lines gs-hex-lines-alt" stroke="#41B349" strokeWidth="1.5" strokeOpacity="0.35">
       <polygon points="170,50 210,25 250,50 250,100 210,125 170,100" />
       <polygon points="90,50 130,25 170,50 170,100 130,125 90,100" />
       <polygon points="210,125 250,100 290,125 290,175 250,200 210,175" />
@@ -130,12 +130,39 @@ const GoodServices = ({ cmsContent }) => {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAFCFB] via-[#FFFFFF] to-[#F5F9F6] py-12 sm:py-16 md:py-24">
+      <style>{`
+        @keyframes gs-hex-drift {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -12px, 0); }
+        }
+        @keyframes gs-hex-drift-alt {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, 10px, 0); }
+        }
+        @keyframes gs-ambient-breathe {
+          0%, 100% { opacity: 0.55; }
+          50% { opacity: 1; }
+        }
+        .gs-hex-lines {
+          animation: gs-hex-drift 16s ease-in-out infinite;
+          transform-origin: 50% 50%;
+          will-change: transform;
+        }
+        .gs-hex-lines-alt {
+          animation: gs-hex-drift-alt 19s ease-in-out 1.2s infinite;
+        }
+        .gs-ambient { animation: gs-ambient-breathe 12s ease-in-out infinite; will-change: opacity; }
+        @media (prefers-reduced-motion: reduce) {
+          .gs-hex-lines, .gs-hex-lines-alt, .gs-ambient { animation: none !important; }
+        }
+      `}</style>
+
       {/* Background Honeycomb Patterns (Direct Reference to Screenshot Design) */}
       <HoneycombPatternLeft />
       <HoneycombPatternRight />
 
       {/* Central Ambient Glow */}
-      <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,_rgba(65,179,73,0.14)_0%,_transparent_65%)] pointer-events-none z-0" />
+      <div className="gs-ambient absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,_rgba(65,179,73,0.14)_0%,_transparent_65%)] pointer-events-none z-0" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -246,7 +273,13 @@ const GoodServices = ({ cmsContent }) => {
         <div className="mt-14 sm:mt-20 md:mt-28">
           
           {/* Section Sub-Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+          >
             <div className="mb-3 flex justify-center">
               <SectionBadge 
                 variant="light"
@@ -262,7 +295,7 @@ const GoodServices = ({ cmsContent }) => {
             <SectionParagraph size="lg" theme="slate" className="mt-3 max-w-2xl mx-auto">
               The foundational principles driving our technical delivery, client partnerships, and digital innovation.
             </SectionParagraph>
-          </div>
+          </motion.div>
 
           {/* 3-Column Ultra-Premium Bento Grid Showcase */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -310,7 +343,7 @@ const GoodServices = ({ cmsContent }) => {
                 {valuesCard.list.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white transition-all duration-200"
+                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white hover:translate-x-1 transition-all duration-200"
                   >
                     <FaCheckCircle className="text-[#41B349] group-hover:text-white shrink-0 transition-colors duration-200" size={14} />
                     <ButtonText className="text-xs sm:text-sm font-semibold">{item}</ButtonText>
@@ -362,7 +395,7 @@ const GoodServices = ({ cmsContent }) => {
                 {missionCard.list.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white transition-all duration-200"
+                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white hover:translate-x-1 transition-all duration-200"
                   >
                     <FaCheckCircle className="text-[#41B349] group-hover:text-white shrink-0 transition-colors duration-200" size={14} />
                     <ButtonText className="text-xs sm:text-sm font-semibold">{item}</ButtonText>
@@ -414,7 +447,7 @@ const GoodServices = ({ cmsContent }) => {
                 {goalsCard.list.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white transition-all duration-200"
+                    className="flex items-center gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#161922] border border-gray-800/90 text-white group-hover:border-[#41B349]/40 hover:bg-[#41B349] hover:text-white hover:translate-x-1 transition-all duration-200"
                   >
                     <FaCheckCircle className="text-[#41B349] group-hover:text-white shrink-0 transition-colors duration-200" size={14} />
                     <ButtonText className="text-xs sm:text-sm font-semibold">{item}</ButtonText>

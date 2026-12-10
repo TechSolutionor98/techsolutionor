@@ -216,7 +216,7 @@ const HomeBanner = ({ content, cmsContent, locations, countries }) => {
             <div className="w-full text-center mt-2 sm:mt-2.5 md:mt-3">
               <span className="font-display uppercase tracking-tight text-2xl min-[360px]:text-3xl min-[420px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] leading-[1.05] sm:leading-[0.98] text-[#0D0F12] inline-flex items-center justify-center flex-wrap">
                 <RiDoubleQuotesL
-                  className="w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 min-[420px]:w-6 min-[420px]:h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 text-[#C5A059] shrink-0 mr-1.5 min-[420px]:mr-2 sm:mr-3 md:mr-3.5 self-start mt-0.5 sm:mt-1 md:mt-1.5 select-none"
+                  className="hero-quote-float-l w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 min-[420px]:w-6 min-[420px]:h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 text-[#C5A059] shrink-0 mr-1.5 min-[420px]:mr-2 sm:mr-3 md:mr-3.5 self-start mt-0.5 sm:mt-1 md:mt-1.5 select-none"
                   aria-hidden="true"
                 />
                 {bottomLeadingWord && (
@@ -228,7 +228,7 @@ const HomeBanner = ({ content, cmsContent, locations, countries }) => {
                   {bottomEmphasizedWords}
                 </span>
                 <RiDoubleQuotesR
-                  className="w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 min-[420px]:w-6 min-[420px]:h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 text-[#C5A059] shrink-0 ml-1.5 min-[420px]:ml-2 sm:ml-3 md:ml-3.5 self-start mt-0.5 sm:mt-1 md:mt-1.5 select-none"
+                  className="hero-quote-float-r w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 min-[420px]:w-6 min-[420px]:h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 text-[#C5A059] shrink-0 ml-1.5 min-[420px]:ml-2 sm:ml-3 md:ml-3.5 self-start mt-0.5 sm:mt-1 md:mt-1.5 select-none"
                   aria-hidden="true"
                 />
               </span>
@@ -286,8 +286,37 @@ const HomeBanner = ({ content, cmsContent, locations, countries }) => {
         background: "linear-gradient(135deg, #41B349 0%, rgba(65, 179, 73, 0.45) 30%, rgba(255, 231, 168, 0.2) 60%, #FFFFFF 100%)",
       }}
     >
+      {/* Ambient Drifting Light Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hero-ambient"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 35%, rgba(255,231,168,0.32) 0%, rgba(65,179,73,0.10) 38%, transparent 68%)",
+        }}
+      />
+
       {/* Interactive Constellation / Network Background Animation */}
       <HeroConstellation />
+
+      <style>{`
+        @keyframes hero-quote-float {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -5px, 0); }
+        }
+        @keyframes hero-ambient-drift {
+          0%, 100% { opacity: 0.45; transform: translate3d(-5%, -3%, 0) scale(1); }
+          50% { opacity: 0.75; transform: translate3d(5%, 3%, 0) scale(1.08); }
+        }
+        .hero-quote-float-l { animation: hero-quote-float 5.5s ease-in-out infinite; will-change: transform; }
+        .hero-quote-float-r { animation: hero-quote-float 5.5s ease-in-out 0.9s infinite; will-change: transform; }
+        .hero-ambient { animation: hero-ambient-drift 16s ease-in-out infinite; will-change: transform, opacity; }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-quote-float-l,
+          .hero-quote-float-r,
+          .hero-ambient { animation: none !important; }
+        }
+      `}</style>
 
       {/* Main Centered Content Layout */}
       <div className="relative z-10 w-full max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
@@ -302,14 +331,23 @@ const HomeBanner = ({ content, cmsContent, locations, countries }) => {
           className="mt-3 sm:mt-3.5 md:mt-4 text-[#4A5568] text-sm sm:text-base md:text-[17px] lg:text-[18px] leading-relaxed md:leading-[1.65] max-w-2xl font-normal sm:font-medium space-y-1 sm:space-y-1.5 text-center px-3 sm:px-0 font-jakarta tracking-[-0.01em]"
         >
           {descriptionLines.map((line, index) => (
-            <p key={`${line}-${index}`} className="flex items-center justify-center gap-2">
+            <motion.p
+              key={`${line}-${index}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center justify-center gap-2"
+            >
               <span>{line}</span>
-            </p>
+            </motion.p>
           ))}
         </div>
 
         {/* Primary CTA Button */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mt-4 sm:mt-4.5 md:mt-5 flex flex-col items-center gap-4 w-full sm:w-auto"
         >
           <button
@@ -320,7 +358,7 @@ const HomeBanner = ({ content, cmsContent, locations, countries }) => {
             <span>{bannerButtonText}</span>
             <FaArrowRight size={16} className="transition-transform group-hover:translate-x-1.5" />
           </button>
-        </div>
+        </motion.div>
 
       </div>
     </section>

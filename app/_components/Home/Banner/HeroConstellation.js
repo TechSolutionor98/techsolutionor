@@ -29,6 +29,11 @@ const HeroConstellation = () => {
     let height = 0;
     let dpr = 1;
 
+    // Respect the visitor's reduced-motion preference: draw one static frame only
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     // Detect touch / mobile device
     const isTouchDevice =
       typeof window !== "undefined" &&
@@ -309,7 +314,11 @@ const HeroConstellation = () => {
         ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!reduceMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = null;
+      }
     };
 
     render();

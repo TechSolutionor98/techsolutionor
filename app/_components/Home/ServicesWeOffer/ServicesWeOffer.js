@@ -86,7 +86,7 @@ const ServicesWeOffer = ({ cmsContent }) => {
   return (
     <section className="relative overflow-hidden bg-[#FFFFFF] py-12 sm:py-16 md:py-24">
       {/* CSS Rules for Responsive Orbit & Hover Pause */}
-      <style jsx>{`
+      <style>{`
         .services-orbit-container {
           --orbit-radius: 116px;
         }
@@ -149,6 +149,29 @@ const ServicesWeOffer = ({ cmsContent }) => {
         .revolving-counter-node.orbit-paused {
           animation-play-state: paused !important;
         }
+        @keyframes swoHubPulse {
+          0%, 100% { opacity: 0.45; }
+          50% { opacity: 1; }
+        }
+        .swo-hub-pulse {
+          animation: swoHubPulse 6s ease-in-out infinite;
+          will-change: opacity;
+        }
+        @keyframes swoFloat {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -5px, 0); }
+        }
+        .swo-badge-float {
+          animation: swoFloat 6.5s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .revolving-orbit-track,
+          .revolving-counter-node,
+          .swo-hub-pulse,
+          .swo-badge-float {
+            animation: none !important;
+          }
+        }
       `}</style>
 
       {/* Background Subtle Ambient Glow */}
@@ -156,10 +179,18 @@ const ServicesWeOffer = ({ cmsContent }) => {
 
       {/* Header Section */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <SectionBadge variant="light" className="mb-3">
-            EXPERT IT & DIGITAL SOLUTIONS
-          </SectionBadge>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
+        >
+          <div className="swo-badge-float inline-block">
+            <SectionBadge variant="light" className="mb-3">
+              EXPERT IT & DIGITAL SOLUTIONS
+            </SectionBadge>
+          </div>
 
           <SectionHeading as="h2" size="section" theme="dark">
             {titleTop} <HighlightWord>{titleBottom}</HighlightWord>
@@ -168,7 +199,7 @@ const ServicesWeOffer = ({ cmsContent }) => {
           <SectionParagraph size="md" className="mt-3 sm:mt-4">
             {description}
           </SectionParagraph>
-        </div>
+        </motion.div>
       </div>
 
       {/* Revolving Orbital Service Showcase (10 Services) */}
@@ -267,7 +298,7 @@ const ServicesWeOffer = ({ cmsContent }) => {
               setActiveIdx(null);
             }}
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-[#41B349]/15 to-transparent pointer-events-none" />
+            <div className="swo-hub-pulse absolute inset-0 bg-gradient-to-b from-[#41B349]/15 to-transparent pointer-events-none" />
 
             <AnimatePresence mode="wait">
               {activeService ? (

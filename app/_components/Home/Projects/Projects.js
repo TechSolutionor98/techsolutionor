@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 // Client Project Logos (Baseline Fallback Assets)
 import Grab from "../../../../components/Images/grab.png";
@@ -274,17 +275,42 @@ const Projects = ({ content, cmsContent }) => {
         .client-logo-ticker-track:hover {
           animation-play-state: paused !important;
         }
+        @keyframes prjGlowBreathe {
+          0%, 100% { opacity: 0.55; }
+          50% { opacity: 1; }
+        }
+        .prj-glow-a {
+          animation: prjGlowBreathe 12s ease-in-out infinite;
+          will-change: opacity;
+        }
+        .prj-glow-b {
+          animation: prjGlowBreathe 15s ease-in-out 1.5s infinite;
+          will-change: opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .client-logo-ticker-track,
+          .prj-glow-a,
+          .prj-glow-b {
+            animation: none !important;
+          }
+        }
       `}</style>
 
       {/* Ambient Radial Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[500px] bg-[#41B349]/[0.08] blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#41B349]/[0.04] blur-[100px] rounded-full pointer-events-none" />
+      <div className="prj-glow-a absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[500px] bg-[#41B349]/[0.08] blur-[120px] rounded-full pointer-events-none" />
+      <div className="prj-glow-b absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#41B349]/[0.04] blur-[100px] rounded-full pointer-events-none" />
 
       {/* ========================================================================= */}
       {/* 1. SECTION HEADER                                                         */}
       {/* ========================================================================= */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 md:mb-16">
-        <div className="text-center max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-4xl mx-auto"
+        >
           {/* Eyebrow Badge */}
           <SectionBadge variant="dark" className="mb-3.5">
             PROVEN IMPACT & CLIENT SUCCESS
@@ -311,7 +337,7 @@ const Projects = ({ content, cmsContent }) => {
           <SectionParagraph theme="light" size="md" className="mt-4 sm:mt-5 text-gray-300/90 leading-relaxed max-w-3xl mx-auto">
             {description}
           </SectionParagraph>
-        </div>
+        </motion.div>
       </div>
 
       {/* ========================================================================= */}
@@ -341,7 +367,7 @@ const Projects = ({ content, cmsContent }) => {
                   className="group relative flex items-center justify-center shrink-0 w-36 sm:w-44 md:w-52 h-12 sm:h-14 md:h-16 px-3 sm:px-4 select-none cursor-pointer"
                 >
                   {/* Clean Original Logo Presentation - Zero filters, zero blend modes, 100% natural colors */}
-                  <div className={`relative w-full h-full flex items-center justify-center ${project.scaleClass || ""}`}>
+                  <div className={`relative w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 ${project.scaleClass || ""}`}>
                     {isImgDynamic ? (
                       <img
                         src={project.imageUrl}

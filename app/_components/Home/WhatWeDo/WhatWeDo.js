@@ -84,11 +84,33 @@ const WhatWeDo = ({ cmsContent }) => {
 
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 md:py-24 bg-[#FFFFFF]">
+      <style>{`
+        @keyframes wwd-breathe {
+          0%, 100% { opacity: 0.35; transform: scale(0.94); }
+          50% { opacity: 0.7; transform: scale(1.06); }
+        }
+        @keyframes wwd-float {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -6px, 0); }
+        }
+        .wwd-glow { animation: wwd-breathe 10s ease-in-out infinite; will-change: transform, opacity; }
+        .wwd-badge-float { animation: wwd-float 7s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .wwd-glow, .wwd-badge-float { animation: none !important; }
+        }
+      `}</style>
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
-          <div className="mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16"
+        >
+          <div className="mb-4 wwd-badge-float">
             <SectionBadge variant="light">
               {sectionTitle}
             </SectionBadge>
@@ -101,10 +123,15 @@ const WhatWeDo = ({ cmsContent }) => {
           <SectionParagraph size="lg" theme="slate" className="mt-3 max-w-2xl mx-auto">
             Tailored digital strategies and cutting-edge engineering designed for scale.
           </SectionParagraph>
-        </div>
+        </motion.div>
 
         {/* Stacked Card Deck Viewport with Responsive Height */}
         <div className="relative max-w-3xl mx-auto h-[400px] min-[390px]:h-[380px] sm:h-[330px] flex items-center justify-center px-2">
+          {/* Soft Breathing Aura Behind the Card Deck */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -ml-[45%] -mt-24 w-[90%] h-48 rounded-full bg-[#41B349]/10 blur-3xl wwd-glow"
+          />
           {cardsData.map((item, i) => {
             const offset = (i - activeIndex + cardsData.length) % cardsData.length;
             const isTopCard = offset === 0;

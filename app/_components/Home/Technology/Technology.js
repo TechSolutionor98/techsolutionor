@@ -83,7 +83,7 @@ const Technology = ({ cmsContent }) => {
 
   return (
     <section className="relative overflow-hidden bg-[#FFFFFF] py-12 sm:py-16 md:py-24">
-      <style jsx>{`
+      <style>{`
         @keyframes marqueeScroll {
           0% {
             transform: translateX(0%);
@@ -118,13 +118,35 @@ const Technology = ({ cmsContent }) => {
           stroke-dasharray: 240 1200;
           animation: svgBorderLineTravel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
+        @keyframes techBadgeFloat {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -5px, 0); }
+        }
+        .tech-badge-float {
+          animation: techBadgeFloat 6.5s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tech-marquee-track,
+          .tech-svg-border-line,
+          .tech-badge-float {
+            animation: none !important;
+          }
+        }
       `}</style>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <SectionBadge variant="light" className="mb-3">
-            {sectionTitle.toUpperCase()}
-          </SectionBadge>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+        >
+          <div className="tech-badge-float inline-block mb-3">
+            <SectionBadge variant="light">
+              {sectionTitle.toUpperCase()}
+            </SectionBadge>
+          </div>
 
           <SectionHeading as="h2" size="section" theme="dark">
             {titleTop} <HighlightWord>{titleBottom}</HighlightWord>
@@ -133,7 +155,7 @@ const Technology = ({ cmsContent }) => {
           <SectionParagraph size="md" className="mt-3 sm:mt-4">
             {description}
           </SectionParagraph>
-        </div>
+        </motion.div>
       </div>
 
       <div className="relative w-full overflow-hidden py-3 sm:py-4">
@@ -208,7 +230,7 @@ const Technology = ({ cmsContent }) => {
             return (
               <Link key={i} href={item.link} className="block group shrink-0">
                 <div
-                  className={`w-[240px] min-[380px]:w-[270px] sm:w-[320px] md:w-[350px] h-[310px] min-[380px]:h-[340px] sm:h-[385px] rounded-3xl border border-transparent p-5 min-[380px]:p-6 sm:p-7 flex flex-col justify-between transform group-hover:-translate-y-2.5 transition-all duration-300 relative overflow-hidden shadow-md ${cfg.borderHover}`}
+                  className={`w-[240px] min-[380px]:w-[270px] sm:w-[320px] md:w-[350px] h-[310px] min-[380px]:h-[340px] sm:h-[385px] rounded-3xl border border-transparent p-5 min-[380px]:p-6 sm:p-7 flex flex-col justify-between transform group-hover:[transform:perspective(1000px)_translateY(-10px)_rotateY(-3deg)] transition-all duration-300 relative overflow-hidden shadow-md will-change-transform ${cfg.borderHover}`}
                   style={{ backgroundColor: cfg.bgColor }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = cfg.hoverBg; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = cfg.bgColor; }}

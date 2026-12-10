@@ -9,11 +9,13 @@ import Technology from "../_components/Home/Technology/Technology";
 import Newsletter from "../_components/Home/Newsletter/Newsletter";
 import Testimonials from "../_components/Home/Testimonials/Testimonials";
 import ChallengeAccepted from "../_components/Home/ChallengeAccepted/ChallengeAccepted";
+import { MotionConfig } from "framer-motion";
 
 export default function HomeClientPage({ cmsData, fallbackContent, approvedReviews = [] }) {
   const homeContent = fallbackContent || {};
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-[#FFFFFF]">
       <HomeBanner content={homeContent.hero} cmsContent={cmsData?.content} />
       <WhatWeDo content={homeContent.whatWeDo} cmsContent={cmsData?.content} />
@@ -29,5 +31,6 @@ export default function HomeClientPage({ cmsData, fallbackContent, approvedRevie
       />
       <ChallengeAccepted content={homeContent.challengeAccepted} cmsContent={cmsData?.content} />
     </div>
+    </MotionConfig>
   );
 }

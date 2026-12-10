@@ -278,7 +278,7 @@ const Testimonials = ({ content, cmsContent, initialReviews = [] }) => {
             )}
 
             {/* Comment Box */}
-            <div className="bg-white border-2 border-[#FDE68A]/80 rounded-2xl p-4 sm:p-5 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(245,158,11,0.12)] hover:border-[#F59E0B]/60 transition-all duration-300 relative">
+            <div className="bg-white border-2 border-[#FDE68A]/80 rounded-2xl p-4 sm:p-5 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(245,158,11,0.12)] hover:border-[#F59E0B]/60 hover:-translate-y-1 transition-all duration-300 relative">
               <div className="flex items-start gap-3 sm:gap-3.5">
                 {item.avatar && typeof item.avatar === 'string' && item.avatar.trim() ? (
                   <img
@@ -339,11 +339,31 @@ const Testimonials = ({ content, cmsContent, initialReviews = [] }) => {
 
   return (
     <section className="py-14 sm:py-20 md:py-28 bg-[#FFFFFF] relative overflow-hidden">
+      <style>{`
+        @keyframes tt-bubble-float {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -5px, 0); }
+        }
+        .tt-bubble-float {
+          animation: tt-bubble-float 7s ease-in-out infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tt-bubble-float { animation: none !important; }
+        }
+      `}</style>
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Speech Bubble Banner */}
-        <div className="flex justify-center mb-10 sm:mb-16">
-          <div className="relative bg-[#FDE047]/90 border border-[#FACC15] rounded-3xl px-5 sm:px-12 py-3.5 sm:py-5 text-center shadow-sm max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center mb-10 sm:mb-16"
+        >
+          <div className="tt-bubble-float relative bg-[#FDE047]/90 border border-[#FACC15] rounded-3xl px-5 sm:px-12 py-3.5 sm:py-5 text-center shadow-sm max-w-3xl">
             <SectionHeading 
               as="h2" 
               size="md" 
@@ -356,7 +376,7 @@ const Testimonials = ({ content, cmsContent, initialReviews = [] }) => {
             {/* Pointer Arrow */}
             <div className="absolute -bottom-3 left-8 sm:left-16 w-0 h-0 border-l-[10px] sm:border-l-[12px] border-l-transparent border-r-[10px] sm:border-r-[12px] border-r-transparent border-t-[12px] sm:border-t-[14px] border-t-[#FDE047]/90" />
           </div>
-        </div>
+        </motion.div>
 
         {/* 2-Column Social Comment Wall (Exact Original Layout with Individual Card Hover Pause) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start max-w-6xl mx-auto">

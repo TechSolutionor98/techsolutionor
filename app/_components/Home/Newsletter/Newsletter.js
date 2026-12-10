@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import { useQuote } from "../../../../app/_context/QuoteContext";
 
@@ -57,17 +58,47 @@ const Newsletter = ({ content, cmsContent }) => {
 
   return (
     <section className="w-full bg-[#FFFFFF] py-10 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+      <style>{`
+        @keyframes nl-glow-breathe {
+          0%, 100% { opacity: 0.35; }
+          50% { opacity: 0.75; }
+        }
+        @keyframes nl-badge-float {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -4px, 0); }
+        }
+        .nl-glow { animation: nl-glow-breathe 9s ease-in-out infinite; will-change: opacity; }
+        .nl-badge-float { animation: nl-badge-float 6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .nl-glow, .nl-badge-float { animation: none !important; }
+        }
+      `}</style>
+
       {/* Main Glassmorphic CTA Card Container */}
-      <div className="relative z-10 max-w-6xl mx-auto rounded-3xl bg-[#0D0F12] border border-gray-800 p-6 sm:p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-10 md:gap-12 relative overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-6xl mx-auto rounded-3xl bg-[#0D0F12] border border-gray-800 p-6 sm:p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-10 md:gap-12 relative overflow-hidden"
+      >
         
         {/* Top Glowing Green Accent Line */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#41B349] to-transparent opacity-90" />
 
+        {/* Soft Ambient Breathing Glow */}
+        <div
+          aria-hidden="true"
+          className="nl-glow pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full bg-[#41B349]/20 blur-3xl"
+        />
+
         {/* Left Column: Heading & Pill Badge */}
         <div className="max-w-2xl text-center md:text-left z-10">
-          <SectionBadge variant="dark" className="mb-4">
-            READY TO SCALE YOUR BUSINESS?
-          </SectionBadge>
+          <div className="nl-badge-float inline-block mb-4">
+            <SectionBadge variant="dark">
+              READY TO SCALE YOUR BUSINESS?
+            </SectionBadge>
+          </div>
 
           <SectionHeading 
             as="h2" 
@@ -105,7 +136,7 @@ const Newsletter = ({ content, cmsContent }) => {
           </button>
         </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 };

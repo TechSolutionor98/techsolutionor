@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { FaLongArrowAltRight, FaCheckCircle } from "react-icons/fa";
 import Eclipse from '../../../../components/Images/eclipse.png';
 import { getCmsVal } from "@/lib/api-helper";
@@ -83,10 +84,33 @@ const ChallengeAccepted = ({ content, cmsContent }) => {
 
   return (
     <section className="py-12 sm:py-18 md:py-28 bg-[#FFFFFF] relative overflow-hidden">
+      <style>{`
+        @keyframes ca-glow-breathe {
+          0%, 100% { opacity: 0.45; }
+          50% { opacity: 1; }
+        }
+        @keyframes ca-eclipse-spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .ca-glow-a { animation: ca-glow-breathe 11s ease-in-out infinite; will-change: opacity; }
+        .ca-glow-b { animation: ca-glow-breathe 14s ease-in-out 1s infinite; will-change: opacity; }
+        .ca-eclipse { animation: ca-eclipse-spin 60s linear infinite; will-change: transform; }
+        @media (prefers-reduced-motion: reduce) {
+          .ca-glow-a, .ca-glow-b, .ca-eclipse { animation: none !important; }
+        }
+      `}</style>
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+        >
           <SectionBadge variant="light" className="mb-3">
             BUSINESS SOLUTIONS
           </SectionBadge>
@@ -98,21 +122,25 @@ const ChallengeAccepted = ({ content, cmsContent }) => {
           <SectionParagraph size="md" className="mt-3 sm:mt-4">
             {subtitle}
           </SectionParagraph>
-        </div>
+        </motion.div>
 
         {/* Dark Glassmorphic Feature Showcase Container */}
         <div className="bg-[#0D0F12] border border-gray-800/80 rounded-3xl p-5 sm:p-8 md:p-12 relative overflow-hidden shadow-2xl">
           
           {/* Ambient Background Glows */}
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#41B349] to-transparent" />
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#41B349]/15 rounded-full filter blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#41B349]/10 rounded-full filter blur-3xl pointer-events-none" />
+          <div className="ca-glow-a absolute -top-24 -right-24 w-96 h-96 bg-[#41B349]/15 rounded-full filter blur-3xl pointer-events-none" />
+          <div className="ca-glow-b absolute -bottom-24 -left-24 w-96 h-96 bg-[#41B349]/10 rounded-full filter blur-3xl pointer-events-none" />
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch relative z-10">
             {cards.map((item, i) => (
-              <div
+              <motion.div
                 key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-[#13161C] border border-gray-800/80 rounded-3xl p-5 sm:p-7 flex flex-col justify-between h-full relative overflow-hidden group hover:border-[#41B349]/50 hover:-translate-y-2 transition-all duration-300 shadow-xl"
               >
                 {/* Glowing Hover Top Accent */}
@@ -163,12 +191,12 @@ const ChallengeAccepted = ({ content, cmsContent }) => {
                   </div>
                 </div>
 
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Decorative Eclipse Graphic */}
-          <div className="hidden lg:block absolute -right-16 -bottom-16 opacity-30 pointer-events-none">
+          <div className="ca-eclipse hidden lg:block absolute -right-16 -bottom-16 opacity-30 pointer-events-none">
             <Image src={Eclipse} alt="Decorative" width={220} height={220} className="object-contain" />
           </div>
 
