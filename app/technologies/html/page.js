@@ -5,6 +5,7 @@ import HtmlCards from '../../_components/Html/HTMLLaravelCards/LaravelCards';
 import HtmlAdvantages from '../../_components/Html/HtmlAdvantages/HtmlAdvantages';
 import HtmlHireUs from '../../_components/Html/HireUs/HtmlHireUs';
 import HtmlFAQ from '../../_components/Html/HtmlFAQ/HtmlFAQ';
+import HtmlMotion from '../../_components/Html/HtmlMotion/HtmlMotion';
 import { getCmsData, generateCmsMetadata } from '@/lib/cms-fetch';
 
 export async function generateMetadata() {
@@ -24,13 +25,13 @@ export default async function HtmlPage() {
   }
 
   return (
-    <div>
+    <HtmlMotion>
       <HTMLBanner cmsContent={cmsContent}/>
       <HtmlFramework cmsContent={cmsContent}/>
       <HtmlCards cmsContent={cmsContent}/>
       <HtmlAdvantages cmsContent={cmsContent}/>
       <HtmlHireUs cmsContent={cmsContent}/>
       <HtmlFAQ cmsContent={cmsContent}/>
-    </div>
+    </HtmlMotion>
   );
 }
