@@ -3,6 +3,7 @@ import SwiftBanner from '../../_components/Swift/SwiftBanner/JavaBanner';
 import SwiftFramework from '../../_components/Swift/SwiftFramework/Framework';
 import SwiftCards from '../../_components/Swift/JsCards/LaravelCards';
 import SwiftAdvantages from '../../_components/Swift/SwiftAdvantages/SwiftAdvantages';
+import SwiftUseCases from '../../_components/Swift/SwiftUseCases/SwiftUseCases';
 import SwiftHireUs from '../../_components/Swift/HireUs/SwiftHireUs';
 import SwiftFAQ from '../../_components/Swift/SwiftFAQ/SwiftFAQ';
 import { getCmsData, generateCmsMetadata } from '@/lib/cms-fetch';
@@ -29,6 +30,7 @@ export default async function Swift() {
       <SwiftFramework cmsContent={cmsContent}/>
       <SwiftCards cmsContent={cmsContent}/>
       <SwiftAdvantages cmsContent={cmsContent}/>
+      <SwiftUseCases />
       <SwiftHireUs cmsContent={cmsContent}/>
       <SwiftFAQ cmsContent={cmsContent}/>
     </div>
