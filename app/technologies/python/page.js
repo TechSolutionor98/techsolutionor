@@ -3,6 +3,7 @@ import PythonBanner from '../../_components/Python/PythonBanner/PythonBanner';
 import PythonFramework from '../../_components/Python/PythonFramework/Framework';
 import PythonCards from '../../_components/Python/PythonLaravelCards/LaravelCards';
 import PythonAdvantages from '../../_components/Python/PythonAdvantages/PythonAdvantages';
+import PythonUseCases from '../../_components/Python/PythonUseCases/PythonUseCases';
 import PythonHireUs from '../../_components/Python/HireUs/PythonHireUs';
 import PythonFAQ from '../../_components/Python/PythonFAQ/PythonFAQ';
 import { getCmsData, generateCmsMetadata } from '@/lib/cms-fetch';
@@ -29,6 +30,7 @@ export default async function Page() {
       <PythonFramework cmsContent={cmsContent} />
       <PythonCards cmsContent={cmsContent} />
       <PythonAdvantages cmsContent={cmsContent} />
+      <PythonUseCases />
       <PythonHireUs cmsContent={cmsContent} />
       <PythonFAQ cmsContent={cmsContent} />
     </div>
