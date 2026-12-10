@@ -3,7 +3,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  SectionBadge,
   SectionHeading,
   SectionParagraph,
   HighlightWord,
@@ -27,82 +26,34 @@ const CheckIcon = ({ className = "h-3.5 w-3.5" }) => (
   </svg>
 );
 
-const ArrowIcon = () => (
-  <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 shrink-0" fill="none" aria-hidden="true">
-    <path d="M2 6h7M6.4 3 9.5 6 6.4 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const PROOF = ["Production-ready code", "Tested releases", "Docs you own"];
+const PROOF = [
+  {
+    title: "Production-ready code",
+    note: "Reviewed before it merges",
+  },
+  {
+    title: "Tested releases",
+    note: "Tests run on every change",
+  },
+  {
+    title: "Docs you own",
+    note: "Setup, deploy, and runbooks",
+  },
+];
 
 const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.25 },
+  viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.6, delay, ease: EASE },
 });
 
-const Meta = ({ num, label, dark = false }) => (
-  <div className="flex items-center gap-2.5">
-    <span
-      className={`flex h-7 w-7 items-center justify-center rounded-full font-jakarta text-[10.5px] font-extrabold tabular-nums ${
-        dark ? "bg-white/12 text-white" : "bg-[#41B349]/12 text-[#2C9434]"
-      }`}
-      aria-hidden="true"
-    >
-      {num}
-    </span>
-    <span
-      className={`font-jakarta text-[10.5px] font-bold uppercase tracking-[0.18em] ${
-        dark ? "text-[#9FE0A4]" : "text-[#164326]/55"
-      }`}
-    >
-      {label}
-    </span>
-  </div>
-);
-
-const TechList = ({ items, dark = false, className = "" }) => (
-  <ul className={`flex flex-wrap gap-1.5 ${className}`}>
-    {items.map((tag) => (
-      <li
-        key={tag}
-        className={`rounded-md px-2 py-[5px] font-jakarta text-[11px] font-semibold leading-none ${
-          dark
-            ? "bg-white/8 text-[#CFE9D2] ring-1 ring-inset ring-white/10"
-            : "bg-[#F2F8F3] text-[#2C9434] ring-1 ring-inset ring-[#164326]/8"
-        }`}
-      >
-        {tag}
-      </li>
-    ))}
-  </ul>
-);
-
-const AppList = ({ items, dark = false, className = "" }) => (
-  <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 ${className}`}>
-    {items.map((app) => (
-      <li
-        key={app}
-        className={`flex items-center gap-1.5 font-jakarta text-[12.5px] font-medium ${
-          dark ? "text-white/70" : "text-[#4A5568]"
-        }`}
-      >
-        <span className={dark ? "text-[#41B349]" : "text-[#2C9434]/70"}>
-          <ArrowIcon />
-        </span>
-        {app}
-      </li>
-    ))}
-  </ul>
-);
-
 /* ------------------------------------------------------------------ */
-/* 01 — Dashboard preview (dark feature card)                          */
+/* 01 — Dashboard preview                                              */
 /* ------------------------------------------------------------------ */
 
 const DashboardPreview = ({ reduce }) => (
-  <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#082016]/85 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+  <div className="relative overflow-hidden rounded-xl border border-[#164326]/10 bg-[#082016]">
     {/* window chrome */}
     <div className="flex items-center gap-2 border-b border-white/8 px-3 py-2">
       <span className="flex gap-1" aria-hidden="true">
@@ -115,7 +66,7 @@ const DashboardPreview = ({ reduce }) => (
       </span>
     </div>
 
-    <div className="grid grid-cols-[46px_1fr] gap-2 p-3 sm:grid-cols-[52px_1fr] sm:p-3.5">
+    <div className="grid grid-cols-[40px_1fr] gap-2 p-3 sm:grid-cols-[46px_1fr] sm:p-3.5">
       {/* sidebar */}
       <div className="flex flex-col gap-2 border-r border-white/8 pr-2" aria-hidden="true">
         <span className="h-5 w-5 rounded-md bg-[#41B349]/80" />
@@ -199,7 +150,7 @@ const NET = [
 ];
 
 const NeuralGraphic = ({ reduce }) => (
-  <svg viewBox="0 0 250 124" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 250 124" className="h-auto w-full" aria-hidden="true">
     {NET.slice(0, -1).map((layer, li) =>
       layer.ys.flatMap((y1, i) =>
         NET[li + 1].ys.map((y2, j) => (
@@ -280,7 +231,7 @@ const LAYERS = [
 ];
 
 const BackendGraphic = ({ reduce }) => (
-  <svg viewBox="0 0 250 146" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 250 146" className="h-auto w-full" aria-hidden="true">
     <line x1="24" y1="24" x2="24" y2="134" stroke="#164326" strokeOpacity="0.18" strokeWidth="1.4" strokeDasharray="3 4" />
 
     {LAYERS.map((l, i) => (
@@ -351,7 +302,7 @@ const BARS = [
 ];
 
 const AnalyticsGraphic = ({ reduce }) => (
-  <svg viewBox="0 0 250 132" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 250 132" className="h-auto w-full" aria-hidden="true">
     <rect x="14" y="8" width="74" height="26" rx="7" fill="#F2F8F3" stroke="#164326" strokeOpacity="0.1" />
     <text x="24" y="19" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="800" fontSize="6" fill="#164326" fillOpacity="0.45" letterSpacing="0.8">
       PIPELINE
@@ -418,7 +369,7 @@ const NODES = [
 ];
 
 const WorkflowGraphic = ({ reduce }) => (
-  <svg viewBox="0 0 250 132" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 250 132" className="h-auto w-full" aria-hidden="true">
     {NODES.map((n, i) => (
       <g key={n.label}>
         <rect
@@ -498,7 +449,7 @@ const ENDPOINTS = [
 ];
 
 const ApiPanel = () => (
-  <div className="relative overflow-hidden rounded-2xl border border-[#164326]/10 bg-white shadow-[0_16px_36px_-28px_rgba(22,67,38,0.5)]">
+  <div className="relative overflow-hidden rounded-xl border border-[#164326]/10 bg-white">
     <div className="flex items-center justify-between border-b border-[#164326]/8 bg-[#F7FBF7] px-3 py-2">
       <span className="font-jakarta text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#164326]/55">
         FastAPI · OpenAPI 3.1
@@ -533,18 +484,75 @@ const ApiPanel = () => (
 );
 
 /* ------------------------------------------------------------------ */
-/* Section                                                            */
+/* Content                                                            */
 /* ------------------------------------------------------------------ */
 
-const lightCard =
-  "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#164326]/10 bg-white shadow-[0_2px_14px_rgba(13,15,18,0.04)] transition-[box-shadow,border-color] duration-300 hover:border-[#41B349]/45 hover:shadow-[0_26px_52px_-30px_rgba(22,67,38,0.42)]";
+const USE_CASES = [
+  {
+    num: "01",
+    label: "Custom web apps",
+    title: "Custom Python web applications",
+    desc: "Full products, not prototypes. Django or FastAPI backends with server-rendered UI, payments, and role-based access — built to grow past the first hundred users.",
+    apps: ["Client portals", "Booking platforms", "Internal tools"],
+    tech: "Django · FastAPI · PostgreSQL · Redis · Stripe",
+    visual: DashboardPreview,
+    framed: false,
+  },
+  {
+    num: "02",
+    label: "AI & machine learning",
+    title: "AI & machine learning solutions",
+    desc: "Models that answer questions, read documents, and forecast demand — served behind a Python API so your product stays fast and your data stays yours.",
+    apps: ["RAG assistants", "Document parsing", "Forecasting"],
+    tech: "PyTorch · scikit-learn · LangChain · pgvector",
+    visual: NeuralGraphic,
+    framed: true,
+  },
+  {
+    num: "03",
+    label: "Enterprise backends",
+    title: "Enterprise backend systems",
+    desc: "Multi-tenant services with audit trails, SSO, and queues that survive peak load.",
+    apps: ["ERP modules", "Billing cores", "Admin panels"],
+    tech: "DRF · Celery · PostgreSQL · Docker",
+    visual: BackendGraphic,
+    framed: true,
+  },
+  {
+    num: "04",
+    label: "Data platforms",
+    title: "Data analytics platforms",
+    desc: "Pipelines that clean and join your data nightly, then publish one trusted dashboard.",
+    apps: ["Revenue dashboards", "Cohort reports", "Ops metrics"],
+    tech: "pandas · Airflow · dbt · BigQuery",
+    visual: AnalyticsGraphic,
+    framed: true,
+  },
+  {
+    num: "05",
+    label: "Workflow automation",
+    title: "Workflow automation systems",
+    desc: "Scheduled jobs and webhooks that move data between CRM, ERP, and cloud tools with retries.",
+    apps: ["CRM sync", "Invoice runs", "Report emails"],
+    tech: "Celery · Prefect · Playwright · Webhooks",
+    visual: WorkflowGraphic,
+    framed: true,
+  },
+  {
+    num: "06",
+    label: "APIs & integrations",
+    title: "API development & integrations",
+    desc: "Versioned REST or GraphQL APIs with typed schemas, OAuth2, rate limits, and SDKs — plus connectors for the tools your business already pays for.",
+    apps: ["Payment gateways", "Marketplace sync", "Partner APIs"],
+    tech: "FastAPI · Pydantic · GraphQL · OAuth2 · OpenAPI",
+    visual: ApiPanel,
+    framed: false,
+  },
+];
 
-const AccentBar = () => (
-  <span
-    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#41B349] via-[#2C9434] to-[#164326] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-    aria-hidden="true"
-  />
-);
+/* ------------------------------------------------------------------ */
+/* Section                                                            */
+/* ------------------------------------------------------------------ */
 
 const PythonUseCases = () => {
   const reduce = useReducedMotion();
@@ -555,28 +563,25 @@ const PythonUseCases = () => {
       aria-labelledby="python-use-cases-heading"
       className="relative w-full overflow-hidden bg-[#F7FBF7] py-16 sm:py-20 md:py-24"
     >
-      {/* ambient light */}
-      <div className="pointer-events-none absolute -left-28 -top-24 h-80 w-80 rounded-full bg-[#41B349]/12 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-[#41B349]/10 blur-3xl" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#41B349]/10 blur-3xl"
         aria-hidden="true"
-        style={{
-          backgroundImage: "radial-gradient(rgba(22,67,38,0.09) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-          maskImage: "radial-gradient(ellipse at 50% 0%, #000 5%, transparent 70%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, #000 5%, transparent 70%)",
-        }}
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* header: split layout */}
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
-          <motion.div {...reveal(0)} className="lg:col-span-7">
-            <SectionBadge variant="light" className="mb-4">
-              Python in production
-            </SectionBadge>
+        {/* section index */}
+        <motion.div {...reveal(0)} className="flex items-center gap-4">
+          <p className="shrink-0 font-jakarta text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#164326]/45">
+            <span className="text-[#2C9434]">02</span>
+            <span className="mx-1.5 text-[#164326]/25">/</span>
+            Python in production
+          </p>
+          <span className="h-px flex-1 bg-[#164326]/12" aria-hidden="true" />
+        </motion.div>
 
+        {/* header */}
+        <div className="mt-7 grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
+          <motion.div {...reveal(0.05)} className="lg:col-span-7">
             <SectionHeading
               as="h2"
               id="python-use-cases-heading"
@@ -589,219 +594,121 @@ const PythonUseCases = () => {
             </SectionHeading>
           </motion.div>
 
-          <motion.div {...reveal(0.1)} className="lg:col-span-5">
+          <motion.div {...reveal(0.12)} className="lg:col-span-5">
             <SectionParagraph size="lg" theme="slate" className="max-w-md text-pretty">
               Six production areas, one language. Each system below runs on Python we write, test, and
               hand over with documentation your team can read.
             </SectionParagraph>
-
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-              {PROOF.map((point) => (
-                <li key={point} className="flex items-center gap-1.5 font-jakarta text-xs font-semibold text-[#164326]/70">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#41B349]/12 text-[#2C9434]">
-                    <CheckIcon />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
           </motion.div>
         </div>
 
-        {/* bento grid */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          {/* 01 — featured dark card */}
-          <motion.article
-            {...reveal(0)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#0F2B1B] p-5 shadow-[0_30px_60px_-40px_rgba(22,67,38,0.85)] ring-1 ring-inset ring-white/10 md:col-span-2 lg:col-span-7 lg:p-7"
-          >
-            <div
-              className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#41B349]/22 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 opacity-40"
-              aria-hidden="true"
-              style={{
-                backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px)",
-                backgroundSize: "18px 18px",
-                maskImage: "radial-gradient(ellipse at 80% 0%, #000 0%, transparent 65%)",
-                WebkitMaskImage: "radial-gradient(ellipse at 80% 0%, #000 0%, transparent 65%)",
-              }}
-            />
+        {/* editorial index */}
+        <div className="mt-10 sm:mt-14">
+          {USE_CASES.map((item, i) => {
+            const flip = i % 2 === 1;
+            const Visual = item.visual;
+            const isLast = i === USE_CASES.length - 1;
 
-            <div className="relative">
-              <Meta num="01" label="Custom web apps" dark />
+            return (
+              <motion.article
+                key={item.title}
+                {...reveal(0)}
+                className={`group border-t border-[#164326]/12 transition-colors duration-300 hover:border-[#41B349]/55 ${
+                  isLast ? "border-b" : ""
+                }`}
+              >
+                <div className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-9">
+                  {/* text */}
+                  <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+                    <p className="flex items-center gap-2 font-jakarta text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#164326]/45">
+                      <span className="text-[#2C9434]">Fig. {item.num}</span>
+                      <span className="text-[#164326]/25" aria-hidden="true">/</span>
+                      {item.label}
+                    </p>
 
-              <h3 className="mt-4 font-display text-xl uppercase leading-tight tracking-tight text-white sm:text-2xl lg:text-[28px]">
-                Custom Python web applications
-              </h3>
+                    <h3 className="mt-3 max-w-xl font-display text-2xl uppercase leading-[1.1] tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434] sm:text-[26px] lg:text-[30px]">
+                      {item.title}
+                    </h3>
 
-              <SectionParagraph theme="light" size="md" className="mt-2.5 max-w-lg">
-                Full products, not prototypes. Django or FastAPI backends with server-rendered UI,
-                payments, and role-based access — built to grow past the first hundred users.
-              </SectionParagraph>
+                    <SectionParagraph size="md" className="mt-3 max-w-xl text-pretty">
+                      {item.desc}
+                    </SectionParagraph>
 
-              <div className="mt-5">
-                <AppList dark items={["Client portals", "Booking platforms", "Internal tools"]} />
-              </div>
+                    <ul className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-jakarta text-[12.5px] font-medium text-[#4A5568]">
+                      {item.apps.map((app, ai) => (
+                        <li key={app} className="flex items-center gap-3">
+                          {ai > 0 && (
+                            <span className="h-1 w-1 rounded-full bg-[#164326]/25" aria-hidden="true" />
+                          )}
+                          {app}
+                        </li>
+                      ))}
+                    </ul>
 
-              <div className="mt-5">
-                <DashboardPreview reduce={reduce} />
-              </div>
+                    <p className="mt-4 border-t border-[#164326]/8 pt-3 font-jakarta text-[11px] font-semibold uppercase tracking-[0.1em] text-[#164326]/50">
+                      {item.tech}
+                    </p>
+                  </div>
 
-              <TechList
-                dark
-                items={["Django", "FastAPI", "PostgreSQL", "Redis", "Stripe"]}
-                className="mt-5 border-t border-white/10 pt-4"
-              />
-            </div>
-          </motion.article>
-
-          {/* 02 — AI & ML */}
-          <motion.article
-            {...reveal(0.06)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className={`${lightCard} p-5 lg:col-span-5 lg:p-6`}
-          >
-            <AccentBar />
-            <Meta num="02" label="AI & machine learning" />
-            <h3 className="mt-4 font-display text-lg uppercase leading-snug tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434] sm:text-xl">
-              AI & machine learning solutions
-            </h3>
-            <SectionParagraph size="md" className="mt-2">
-              Models that answer questions, read documents, and forecast demand — served behind a
-              Python API so your product stays fast and your data stays yours.
-            </SectionParagraph>
-
-            <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#164326]/8 bg-gradient-to-br from-[#F1F8F2] via-white to-[#E9F5EC] p-3">
-              <div className="h-32 sm:h-36">
-                <NeuralGraphic reduce={reduce} />
-              </div>
-            </div>
-
-            <div className="mt-auto pt-5">
-              <AppList items={["RAG assistants", "Document parsing", "Forecasting"]} />
-              <TechList
-                items={["PyTorch", "scikit-learn", "LangChain", "pgvector"]}
-                className="mt-4 border-t border-[#164326]/8 pt-4"
-              />
-            </div>
-          </motion.article>
-
-          {/* 03 — Enterprise backend */}
-          <motion.article
-            {...reveal(0)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className={`${lightCard} p-5 lg:col-span-4`}
-          >
-            <AccentBar />
-            <Meta num="03" label="Enterprise backends" />
-            <h3 className="mt-4 font-display text-lg uppercase leading-snug tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434]">
-              Enterprise backend systems
-            </h3>
-            <SectionParagraph size="md" className="mt-2">
-              Multi-tenant services with audit trails, SSO, and queues that survive peak load.
-            </SectionParagraph>
-
-            <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#164326]/8 bg-gradient-to-b from-white to-[#F3F8F4] p-2.5">
-              <div className="h-36">
-                <BackendGraphic reduce={reduce} />
-              </div>
-            </div>
-
-            <div className="mt-auto pt-5">
-              <AppList items={["ERP modules", "Billing cores", "Admin panels"]} />
-              <TechList items={["DRF", "Celery", "PostgreSQL", "Docker"]} className="mt-4 border-t border-[#164326]/8 pt-4" />
-            </div>
-          </motion.article>
-
-          {/* 04 — Data analytics */}
-          <motion.article
-            {...reveal(0.06)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className={`${lightCard} p-5 lg:col-span-4`}
-          >
-            <AccentBar />
-            <Meta num="04" label="Data platforms" />
-            <h3 className="mt-4 font-display text-lg uppercase leading-snug tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434]">
-              Data analytics platforms
-            </h3>
-            <SectionParagraph size="md" className="mt-2">
-              Pipelines that clean and join your data nightly, then publish one trusted dashboard.
-            </SectionParagraph>
-
-            <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#164326]/8 bg-gradient-to-br from-[#F1F8F2] to-white p-2.5">
-              <div className="h-36">
-                <AnalyticsGraphic reduce={reduce} />
-              </div>
-            </div>
-
-            <div className="mt-auto pt-5">
-              <AppList items={["Revenue dashboards", "Cohort reports", "Ops metrics"]} />
-              <TechList items={["pandas", "Airflow", "dbt", "BigQuery"]} className="mt-4 border-t border-[#164326]/8 pt-4" />
-            </div>
-          </motion.article>
-
-          {/* 05 — Automation */}
-          <motion.article
-            {...reveal(0.12)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className={`${lightCard} p-5 lg:col-span-4`}
-          >
-            <AccentBar />
-            <Meta num="05" label="Workflow automation" />
-            <h3 className="mt-4 font-display text-lg uppercase leading-snug tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434]">
-              Workflow automation systems
-            </h3>
-            <SectionParagraph size="md" className="mt-2">
-              Scheduled jobs and webhooks that move data between CRM, ERP, and cloud tools with retries.
-            </SectionParagraph>
-
-            <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#164326]/8 bg-gradient-to-b from-[#F6FAF7] to-white p-2.5">
-              <div className="h-36">
-                <WorkflowGraphic reduce={reduce} />
-              </div>
-            </div>
-
-            <div className="mt-auto pt-5">
-              <AppList items={["CRM sync", "Invoice runs", "Report emails"]} />
-              <TechList items={["Celery", "Prefect", "Playwright", "Webhooks"]} className="mt-4 border-t border-[#164326]/8 pt-4" />
-            </div>
-          </motion.article>
-
-          {/* 06 — API band */}
-          <motion.article
-            {...reveal(0.06)}
-            whileHover={reduce ? undefined : { y: -4 }}
-            className={`${lightCard} p-5 md:col-span-2 sm:p-6 lg:col-span-12 lg:py-7`}
-          >
-            <AccentBar />
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center lg:gap-8">
-              <div className="lg:col-span-6">
-                <Meta num="06" label="APIs & integrations" />
-                <h3 className="mt-4 font-display text-lg uppercase leading-snug tracking-tight text-[#164326] transition-colors duration-300 group-hover:text-[#2C9434] sm:text-xl">
-                  API development & integrations
-                </h3>
-                <SectionParagraph size="md" className="mt-2 max-w-lg">
-                  Versioned REST or GraphQL APIs with typed schemas, OAuth2, rate limits, and SDKs —
-                  plus connectors for the tools your business already pays for.
-                </SectionParagraph>
-
-                <AppList className="mt-3" items={["Payment gateways", "Marketplace sync", "Partner APIs"]} />
-                <TechList
-                  items={["FastAPI", "Pydantic", "GraphQL", "OAuth2", "OpenAPI"]}
-                  className="mt-4 border-t border-[#164326]/8 pt-4"
-                />
-              </div>
-
-              <div className="lg:col-span-6">
-                <ApiPanel />
-              </div>
-            </div>
-          </motion.article>
+                  {/* visual */}
+                  <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+                    <div
+                      className={
+                        item.framed
+                          ? "overflow-hidden rounded-2xl border border-[#164326]/10 bg-white p-3.5 transition-colors duration-300 group-hover:border-[#41B349]/35 sm:p-4"
+                          : "overflow-hidden rounded-2xl transition-colors duration-300"
+                      }
+                    >
+                      <Visual reduce={reduce} />
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
+
+        {/* closing band */}
+        <motion.div
+          {...reveal(0.05)}
+          className="relative mt-12 overflow-hidden rounded-3xl bg-[#0F2B1B] px-6 py-8 sm:px-8 sm:py-9"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            aria-hidden="true"
+            style={{
+              backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px)",
+              backgroundSize: "18px 18px",
+              maskImage: "radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%)",
+              WebkitMaskImage: "radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%)",
+            }}
+          />
+
+          <div className="relative grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="font-jakarta text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#9FE0A4]">
+                Every build includes
+              </p>
+              <p className="mt-2 font-display text-xl uppercase leading-tight tracking-tight text-white sm:text-2xl">
+                Code you can run, test, and hand over.
+              </p>
+            </div>
+
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
+              {PROOF.map((item) => (
+                <li key={item.title} className="border-t border-white/15 pt-3">
+                  <span className="flex items-center gap-2 font-jakarta text-[12.5px] font-bold text-white">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#41B349]/18 text-[#9FE0A4]">
+                      <CheckIcon />
+                    </span>
+                    {item.title}
+                  </span>
+                  <p className="mt-1 pl-6 font-jakarta text-[11.5px] text-white/50">{item.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
