@@ -18,7 +18,7 @@ import {
 } from "react-icons/fa6";
 import { getCmsVal } from "@/lib/api-helper";
 import {
-  SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -157,18 +157,10 @@ const ServicesWeOffer = ({ cmsContent }) => {
           animation: swoHubPulse 6s ease-in-out infinite;
           will-change: opacity;
         }
-        @keyframes swoFloat {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -5px, 0); }
-        }
-        .swo-badge-float {
-          animation: swoFloat 6.5s ease-in-out infinite;
-        }
         @media (prefers-reduced-motion: reduce) {
           .revolving-orbit-track,
           .revolving-counter-node,
-          .swo-hub-pulse,
-          .swo-badge-float {
+          .swo-hub-pulse {
             animation: none !important;
           }
         }
@@ -186,11 +178,7 @@ const ServicesWeOffer = ({ cmsContent }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
         >
-          <div className="swo-badge-float inline-block">
-            <SectionBadge variant="light" className="mb-3">
-              EXPERT IT & DIGITAL SOLUTIONS
-            </SectionBadge>
-          </div>
+          <SectionCaption>EXPERT IT & DIGITAL SOLUTIONS</SectionCaption>
 
           <SectionHeading as="h2" size="section" theme="dark">
             {titleTop} <HighlightWord>{titleBottom}</HighlightWord>

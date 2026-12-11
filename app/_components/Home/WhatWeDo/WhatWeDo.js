@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { getCmsVal } from "@/lib/api-helper";
 
-import { SectionHeading } from "@/components/Typography";
+import { SectionCaption, SectionHeading } from "@/components/Typography";
 
 export const defaultWhatWeDo = {
   sectionTitle: "WHAT WE DO",
@@ -430,13 +430,7 @@ const WhatWeDo = ({ cmsContent }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-4xl text-center"
         >
-          <div className="mb-4 flex items-center justify-center gap-2.5">
-            <span className="h-px w-6 bg-[#41B349]" aria-hidden="true" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A8A8A]">
-              {sectionTitle}
-            </span>
-            <span className="h-px w-6 bg-[#41B349]" aria-hidden="true" />
-          </div>
+          <SectionCaption>{sectionTitle}</SectionCaption>
 
           <SectionHeading
             size="section"

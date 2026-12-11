@@ -79,6 +79,16 @@ export const SectionBadge = ({
   );
 };
 
+export const SectionCaption = ({ children, variant = "light" }) => (
+  <div
+    className={`mb-4 inline-flex max-w-full items-center justify-center gap-2.5 text-center align-middle font-mono text-[10px] uppercase tracking-[0.24em] ${variant === "dark" ? "text-slate-300" : "text-muted"}`}
+  >
+    <span className="h-px w-6 shrink-0 bg-[#41B349]" aria-hidden="true" />
+    <span className="min-w-0 break-words">{children}</span>
+    <span className="h-px w-6 shrink-0 bg-[#41B349]" aria-hidden="true" />
+  </div>
+);
+
 /**
  * Section Heading (H2, H3, etc.)
  */

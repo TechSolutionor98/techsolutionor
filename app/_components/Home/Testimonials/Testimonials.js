@@ -5,7 +5,7 @@ import { FaThumbsUp, FaHeart, FaSmile } from 'react-icons/fa'
 import { motion, AnimatePresence } from 'framer-motion'
 import { getCmsVal } from '@/lib/api-helper'
 import {
-  SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -361,8 +361,9 @@ const Testimonials = ({ content, cmsContent, initialReviews = [] }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center mb-10 sm:mb-16"
+          className="mb-10 flex flex-col items-center sm:mb-16"
         >
+          <SectionCaption>Client Experiences</SectionCaption>
           <div className="tt-bubble-float relative bg-[#FDE047]/90 border border-[#FACC15] rounded-3xl px-5 sm:px-12 py-3.5 sm:py-5 text-center shadow-sm max-w-3xl">
             <SectionHeading 
               as="h2" 

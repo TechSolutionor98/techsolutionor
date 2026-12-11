@@ -26,7 +26,7 @@ import Aljannah from "../../../../components/Images/aljannah.png";
 
 import { getCmsVal } from "@/lib/api-helper";
 import {
-  SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -311,10 +311,9 @@ const Projects = ({ content, cmsContent }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-4xl mx-auto"
         >
-          {/* Eyebrow Badge */}
-          <SectionBadge variant="dark" className="mb-3.5">
+          <SectionCaption variant="dark">
             PROVEN IMPACT & CLIENT SUCCESS
-          </SectionBadge>
+          </SectionCaption>
 
           {/* Section Main Heading */}
           {(() => {

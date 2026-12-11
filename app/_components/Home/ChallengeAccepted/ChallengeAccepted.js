@@ -8,6 +8,7 @@ import Eclipse from '../../../../components/Images/eclipse.png';
 import { getCmsVal } from "@/lib/api-helper";
 import {
   SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -111,9 +112,7 @@ const ChallengeAccepted = ({ content, cmsContent }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
         >
-          <SectionBadge variant="light" className="mb-3">
-            BUSINESS SOLUTIONS
-          </SectionBadge>
+          <SectionCaption>BUSINESS SOLUTIONS</SectionCaption>
 
           <SectionHeading as="h2" size="section" theme="dark">
             {titleBlack} <HighlightWord>{titleGreen}</HighlightWord>

@@ -6,7 +6,7 @@ import { useQuote } from "../../../../app/_context/QuoteContext";
 
 import { getCmsVal } from "@/lib/api-helper";
 import {
-  SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -63,14 +63,9 @@ const Newsletter = ({ content, cmsContent }) => {
           0%, 100% { opacity: 0.35; }
           50% { opacity: 0.75; }
         }
-        @keyframes nl-badge-float {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -4px, 0); }
-        }
         .nl-glow { animation: nl-glow-breathe 9s ease-in-out infinite; will-change: opacity; }
-        .nl-badge-float { animation: nl-badge-float 6s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .nl-glow, .nl-badge-float { animation: none !important; }
+          .nl-glow { animation: none !important; }
         }
       `}</style>
 
@@ -92,13 +87,9 @@ const Newsletter = ({ content, cmsContent }) => {
           className="nl-glow pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full bg-[#41B349]/20 blur-3xl"
         />
 
-        {/* Left Column: Heading & Pill Badge */}
+        {/* Left Column: Heading */}
         <div className="max-w-2xl text-center md:text-left z-10">
-          <div className="nl-badge-float inline-block mb-4">
-            <SectionBadge variant="dark">
-              READY TO SCALE YOUR BUSINESS?
-            </SectionBadge>
-          </div>
+          <SectionCaption variant="dark">READY TO SCALE YOUR BUSINESS?</SectionCaption>
 
           <SectionHeading 
             as="h2" 

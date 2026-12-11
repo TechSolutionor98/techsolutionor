@@ -16,7 +16,7 @@ import PHP from '../../../../components/Images/php-1-1.png';
 
 import { getCmsVal } from "@/lib/api-helper";
 import {
-  SectionBadge,
+  SectionCaption,
   SectionHeading,
   HighlightWord,
   SectionParagraph,
@@ -118,17 +118,9 @@ const Technology = ({ cmsContent }) => {
           stroke-dasharray: 240 1200;
           animation: svgBorderLineTravel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
-        @keyframes techBadgeFloat {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -5px, 0); }
-        }
-        .tech-badge-float {
-          animation: techBadgeFloat 6.5s ease-in-out infinite;
-        }
         @media (prefers-reduced-motion: reduce) {
           .tech-marquee-track,
-          .tech-svg-border-line,
-          .tech-badge-float {
+          .tech-svg-border-line {
             animation: none !important;
           }
         }
@@ -142,11 +134,7 @@ const Technology = ({ cmsContent }) => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
         >
-          <div className="tech-badge-float inline-block mb-3">
-            <SectionBadge variant="light">
-              {sectionTitle.toUpperCase()}
-            </SectionBadge>
-          </div>
+          <SectionCaption>{sectionTitle}</SectionCaption>
 
           <SectionHeading as="h2" size="section" theme="dark">
             {titleTop} <HighlightWord>{titleBottom}</HighlightWord>

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { getCmsVal } from "@/lib/api-helper";
+import { SectionCaption } from "@/components/Typography";
 
 const Star = () => (
   <span aria-hidden="true" className="text-[8px] leading-none opacity-70 mx-1.5 sm:mx-2">
@@ -66,9 +67,6 @@ const WhatYouGet = ({ cmsContent }) => {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
-        {/* Red marker */}
-        <div aria-hidden="true" className="mb-5 h-3 w-3 bg-[#C0272D]" />
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -77,10 +75,13 @@ const WhatYouGet = ({ cmsContent }) => {
           transition={{ duration: 0.6 }}
           className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10"
         >
-          <h2 className="font-display text-[38px] leading-[0.96] tracking-[-0.02em] uppercase min-[390px]:text-[44px] sm:text-[56px] md:text-[62px] lg:text-[68px]">
-            <span className="block text-[#0A0A0A]">{headingLine1}</span>
-            <span className="block text-[#41B349]">{headingLine2}</span>
-          </h2>
+          <div>
+            <SectionCaption>Monthly Services</SectionCaption>
+            <h2 className="font-display text-[38px] leading-[0.96] tracking-[-0.02em] uppercase min-[390px]:text-[44px] sm:text-[56px] md:text-[62px] lg:text-[68px]">
+              <span className="block text-[#0A0A0A]">{headingLine1}</span>
+              <span className="block text-[#41B349]">{headingLine2}</span>
+            </h2>
+          </div>
           <p className="font-jakarta text-[13px] font-medium text-[#4B5563] md:pb-2 md:text-right md:text-sm">
             {asideText}
           </p>
