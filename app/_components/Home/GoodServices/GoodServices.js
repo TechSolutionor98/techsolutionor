@@ -1,16 +1,15 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaCheckCircle, FaShieldAlt, FaBullseye, FaRocket, FaAward } from "react-icons/fa";
-import { useQuote } from "@/app/_context/QuoteContext";
+import { FaCheckCircle, FaRocket, FaAward } from "react-icons/fa";
 import GoodServicess from '../../../../components/Images/goodservices.png';
 import Value from '../../../../components/Images/value.png';
 import Mission from '../../../../components/Images/mission.png';
 import Goal from '../../../../components/Images/goal.png';
 import { getCmsVal } from "@/lib/api-helper";
-import { SectionBadge, SectionHeading, HighlightWord, SectionParagraph, CardHeading, CardParagraph, ButtonText } from "@/components/Typography";
+import { SectionBadge, SectionCaption, SectionHeading, HighlightWord, SectionParagraph, CardHeading, CardParagraph, ButtonText } from "@/components/Typography";
 
 // Honeycomb Left SVG Accent (matching design reference screenshot)
 const HoneycombPatternLeft = () => (
@@ -68,11 +67,7 @@ const HoneycombPatternRight = () => (
   </svg>
 );
 
-const GoodServices = ({ cmsContent }) => {
-  const [inView, setInView] = useState(false);
-  const barRef = useRef(null);
-  const { openQuote } = useQuote();
-
+const GoodServices = ({ cmsContent, showAbout = true }) => {
   const headingLine1 = getCmsVal(cmsContent, "You Can Rely on Us for", "goodservices");
   const headingLine2 = getCmsVal(cmsContent, "High-Quality Digital & IT Services", "goodservices");
   const paragraph1 = getCmsVal(
@@ -109,19 +104,6 @@ const GoodServices = ({ cmsContent }) => {
     title: getCmsVal(cmsContent, "Our Goals", "goodservices"),
     list: ["Cooperation", "Quick Services", "Fast Response", "Honesty", "Efficiency", "Integrity"].map(item => getCmsVal(cmsContent, item, "goodservices")),
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!barRef.current) return;
-      const rect = barRef.current.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        setInView(true);
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const isRightImgDynamic = typeof rightImage === 'string' && (rightImage.startsWith('http') || rightImage.startsWith('/'));
   const isValuesImgDynamic = typeof valuesCard.icon === 'string' && (valuesCard.icon.startsWith('http') || valuesCard.icon.startsWith('/'));
@@ -166,111 +148,114 @@ const GoodServices = ({ cmsContent }) => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Centered Section Header (Matching Design Reference Screenshot Layout) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-4xl mx-auto mb-10 sm:mb-14"
-        >
-          <div className="mb-4">
-            <SectionBadge variant="light">
-              ABOUT TECHSOLUTIONOR
-            </SectionBadge>
-          </div>
-
-          <SectionHeading size="section" theme="dark">
-            {headingLine1}{" "}
-            <HighlightWord className="block sm:inline mt-1 sm:mt-0">{headingLine2}</HighlightWord>
-          </SectionHeading>
-        </motion.div>
-
-        {/* Dual Showcase Cards */}
-        <div className="relative max-w-6xl mx-auto">
-          {/* 2-Card Showcase Container */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-            
-            {/* CARD 1: Core Mission & Founding Story */}
+        {showAbout && (
+          <>
+            {/* Centered Section Header (Matching Design Reference Screenshot Layout) */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white border-[4px] sm:border-[6px] border-white shadow-[0_20px_50px_rgba(65,179,73,0.12)] hover:shadow-[0_30px_60px_rgba(65,179,73,0.22)] rounded-2xl sm:rounded-[32px] p-5 sm:p-7 md:p-9 flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 relative overflow-hidden"
+              className="text-center max-w-4xl mx-auto mb-10 sm:mb-14"
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#41B349]/10 to-transparent rounded-bl-full pointer-events-none" />
-              
-              <div>
-                <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
-                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#41B349]/10 text-[#41B349] flex items-center justify-center text-base sm:text-lg flex-shrink-0 shadow-xs">
-                    <FaRocket />
-                  </span>
-                  <CardHeading 
-                    as="h3" 
-                    size="sm" 
-                    theme="green" 
-                    className="tracking-wide"
-                  >
-                    EXPERT IT ADVISORY
-                  </CardHeading>
-                </div>
-                
-                <CardParagraph 
-                  size="xl" 
-                  theme="slate" 
-                  className="max-w-xl"
-                >
-                  {paragraph1}
-                </CardParagraph>
+              <div className="mb-4">
+                <SectionBadge variant="light">
+                  ABOUT TECHSOLUTIONOR
+                </SectionBadge>
               </div>
+
+              <SectionHeading size="section" theme="dark">
+                {headingLine1}{" "}
+                <HighlightWord className="block sm:inline mt-1 sm:mt-0">{headingLine2}</HighlightWord>
+              </SectionHeading>
             </motion.div>
 
-            {/* CARD 2: Partnership & Global Results + Visual Image Showcase */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="bg-white border-[4px] sm:border-[6px] border-white shadow-[0_20px_50px_rgba(65,179,73,0.12)] hover:shadow-[0_30px_60px_rgba(65,179,73,0.22)] rounded-2xl sm:rounded-[32px] p-5 sm:p-7 md:p-9 flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#41B349]/10 to-transparent rounded-bl-full pointer-events-none" />
+            {/* Dual Showcase Cards */}
+            <div className="relative max-w-6xl mx-auto">
+              {/* 2-Card Showcase Container */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
 
-              <div>
-                <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
-                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#41B349]/10 text-[#41B349] flex items-center justify-center text-base sm:text-lg flex-shrink-0 shadow-xs">
-                    <FaAward />
-                  </span>
-                  <CardHeading 
-                    as="h3" 
-                    size="sm" 
-                    theme="green" 
-                    className="tracking-wide"
-                  >
-                    LONG-TERM PARTNERSHIPS
-                  </CardHeading>
-                </div>
-
-                <CardParagraph 
-                  size="xl" 
-                  theme="slate" 
-                  className="max-w-xl"
+                {/* CARD 1: Core Mission & Founding Story */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="bg-white border-[4px] sm:border-[6px] border-white shadow-[0_20px_50px_rgba(65,179,73,0.12)] hover:shadow-[0_30px_60px_rgba(65,179,73,0.22)] rounded-2xl sm:rounded-[32px] p-5 sm:p-7 md:p-9 flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 relative overflow-hidden"
                 >
-                  {paragraph2}
-                </CardParagraph>
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#41B349]/10 to-transparent rounded-bl-full pointer-events-none" />
+
+                  <div>
+                    <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#41B349]/10 text-[#41B349] flex items-center justify-center text-base sm:text-lg flex-shrink-0 shadow-xs">
+                        <FaRocket />
+                      </span>
+                      <CardHeading
+                        as="h3"
+                        size="sm"
+                        theme="green"
+                        className="tracking-wide"
+                      >
+                        EXPERT IT ADVISORY
+                      </CardHeading>
+                    </div>
+
+                    <CardParagraph
+                      size="xl"
+                      theme="slate"
+                      className="max-w-xl"
+                    >
+                      {paragraph1}
+                    </CardParagraph>
+                  </div>
+                </motion.div>
+
+                {/* CARD 2: Partnership & Global Results + Visual Image Showcase */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.15 }}
+                  className="bg-white border-[4px] sm:border-[6px] border-white shadow-[0_20px_50px_rgba(65,179,73,0.12)] hover:shadow-[0_30px_60px_rgba(65,179,73,0.22)] rounded-2xl sm:rounded-[32px] p-5 sm:p-7 md:p-9 flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 relative overflow-hidden"
+                >
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#41B349]/10 to-transparent rounded-bl-full pointer-events-none" />
+
+                  <div>
+                    <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#41B349]/10 text-[#41B349] flex items-center justify-center text-base sm:text-lg flex-shrink-0 shadow-xs">
+                        <FaAward />
+                      </span>
+                      <CardHeading
+                        as="h3"
+                        size="sm"
+                        theme="green"
+                        className="tracking-wide"
+                      >
+                        LONG-TERM PARTNERSHIPS
+                      </CardHeading>
+                    </div>
+
+                    <CardParagraph
+                      size="xl"
+                      theme="slate"
+                      className="max-w-xl"
+                    >
+                      {paragraph2}
+                    </CardParagraph>
+                  </div>
+                </motion.div>
+
               </div>
-            </motion.div>
-
-          </div>
 
 
 
-        </div>
-
+            </div>
+          </>
+        )}
         {/* ========================================================================= */}
         {/* BENTO-STYLE CREATIVE CORE PILLARS SHOWCASE (VALUES, MISSION & GOALS) */}
         {/* ========================================================================= */}
-        <div className="mt-14 sm:mt-20 md:mt-28">
+        <div className={showAbout ? "mt-14 sm:mt-20 md:mt-28" : undefined}>
           
           {/* Section Sub-Header */}
           <motion.div
@@ -280,16 +265,8 @@ const GoodServices = ({ cmsContent }) => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
           >
-            <div className="mb-3 flex justify-center">
-              <SectionBadge 
-                variant="light"
-                icon={<FaShieldAlt className="w-3.5 h-3.5 text-[#2C9434]" />}
-                pulse={false}
-              >
-                CORE ARCHITECTURE
-              </SectionBadge>
-            </div>
-            <SectionHeading size="section" theme="dark" as="h3">
+            <SectionCaption>CORE ARCHITECTURE</SectionCaption>
+            <SectionHeading size="section" theme="dark" as={showAbout ? "h3" : "h2"}>
               Our Values, <HighlightWord>Mission</HighlightWord> & Goals
             </SectionHeading>
             <SectionParagraph size="lg" theme="slate" className="mt-3 max-w-2xl mx-auto">
@@ -327,7 +304,7 @@ const GoodServices = ({ cmsContent }) => {
                 <CardHeading 
                   size="lg"
                   theme="light"
-                  as="h4"
+                  as={showAbout ? "h4" : "h3"}
                   className="group-hover:text-[#41B349] transition-colors duration-200 mb-3" 
                 >
                   {valuesCard.title}
@@ -379,7 +356,7 @@ const GoodServices = ({ cmsContent }) => {
                 <CardHeading 
                   size="lg"
                   theme="light"
-                  as="h4"
+                  as={showAbout ? "h4" : "h3"}
                   className="group-hover:text-[#41B349] transition-colors duration-200 mb-3" 
                 >
                   {missionCard.title}
@@ -431,7 +408,7 @@ const GoodServices = ({ cmsContent }) => {
                 <CardHeading 
                   size="lg"
                   theme="light"
-                  as="h4"
+                  as={showAbout ? "h4" : "h3"}
                   className="group-hover:text-[#41B349] transition-colors duration-200 mb-3" 
                 >
                   {goalsCard.title}
