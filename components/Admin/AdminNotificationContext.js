@@ -6,6 +6,7 @@ const AdminNotificationContext = createContext({
   unreadCounts: {
     contactMessages: 0,
     hireUs: 0,
+    partnerApplications: 0,
     jobApplications: 0,
     customerReviews: 0,
     blogComments: 0,
@@ -66,6 +67,7 @@ export function AdminNotificationProvider({ children }) {
   const [unreadCounts, setUnreadCounts] = useState({
     contactMessages: 0,
     hireUs: 0,
+    partnerApplications: 0,
     jobApplications: 0,
     customerReviews: 0,
     blogComments: 0,
@@ -81,6 +83,7 @@ export function AdminNotificationProvider({ children }) {
   const [activeToast, setActiveToast] = useState(null);
 
   const prevTotalRef = useRef(null);
+  const previousPartners = useRef(0);
   const isInitialFetchRef = useRef(true);
 
   const lastActivityRef = useRef(Date.now());
@@ -108,11 +111,12 @@ export function AdminNotificationProvider({ children }) {
         return;
       }
 
-      if (!data || typeof data !== 'object') return;
+      if (!data || typeof data !== 'object' || data.error) return;
 
       const newCounts = {
         contactMessages: Number(data.counts?.contactMessages) || 0,
         hireUs: Number(data.counts?.hireUs) || 0,
+        partnerApplications: Number(data.counts?.partnerApplications) || 0,
         jobApplications: Number(data.counts?.jobApplications) || 0,
         customerReviews: Number(data.counts?.customerReviews) || 0,
         blogComments: Number(data.counts?.blogComments) || 0,
@@ -121,21 +125,25 @@ export function AdminNotificationProvider({ children }) {
       };
 
       // If new unread items arrived while admin is on the panel (not on first load)
-      if (!isInitialFetchRef.current && prevTotalRef.current !== null && newCounts.total > prevTotalRef.current) {
+      const partnerArrived = newCounts.partnerApplications > previousPartners.current;
+      if (!isInitialFetchRef.current && prevTotalRef.current !== null && (newCounts.total > prevTotalRef.current || partnerArrived)) {
         const diff = newCounts.total - prevTotalRef.current;
-        const latestItem = data.notifications?.[0];
+        const latestItem = partnerArrived
+          ? data.notifications?.find(item => item.type === 'partner')
+          : data.notifications?.[0];
         
         playNotificationChime();
         setActiveToast({
           title: latestItem ? `${latestItem.title}` : 'New Notification Received',
-          message: latestItem ? `${latestItem.author} • ${latestItem.source}` : `${diff} new submission(s) waiting for review`,
-          link: latestItem?.link || '/admin/contact-submissions',
+          message: latestItem ? `${latestItem.author} • ${latestItem.source}` : `${Math.max(1, diff)} new submission(s) waiting for review`,
+          link: latestItem?.link || (partnerArrived ? '/admin/partner-applications' : '/admin/contact-submissions'),
           id: Date.now(),
         });
       }
 
       isInitialFetchRef.current = false;
       prevTotalRef.current = newCounts.total;
+      previousPartners.current = newCounts.partnerApplications;
 
       setUnreadCounts(newCounts);
       setUnreadByGroup(data.unreadByGroup || { inquiries: 0, blogs: 0 });
@@ -209,6 +217,7 @@ export function AdminNotificationProvider({ children }) {
         appointment: 'contactMessages',
         hire: 'hireUs',
         hireUs: 'hireUs',
+        partner: 'partnerApplications',
         application: 'jobApplications',
         review: 'customerReviews',
         comment: 'blogComments',
@@ -249,6 +258,7 @@ export function AdminNotificationProvider({ children }) {
       setUnreadCounts({
         contactMessages: 0,
         hireUs: 0,
+        partnerApplications: 0,
         jobApplications: 0,
         customerReviews: 0,
         blogComments: 0,
@@ -266,6 +276,7 @@ export function AdminNotificationProvider({ children }) {
           appointment: 'contactMessages',
           hire: 'hireUs',
           hireUs: 'hireUs',
+          partner: 'partnerApplications',
           application: 'jobApplications',
           review: 'customerReviews',
           comment: 'blogComments',
@@ -283,11 +294,16 @@ export function AdminNotificationProvider({ children }) {
     }
 
     try {
-      await fetch('/api/admin/notifications', {
+      const response = await fetch('/api/admin/notifications', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type, markAll: true }),
       });
+      if (!response.ok) throw new Error('Failed to mark notifications as read.');
+      if (type === 'all' || type === 'partner') {
+        setActiveToast(null);
+        window.dispatchEvent(new CustomEvent('partner-applications-read'));
+      }
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('admin-notifications-refresh'));
       }

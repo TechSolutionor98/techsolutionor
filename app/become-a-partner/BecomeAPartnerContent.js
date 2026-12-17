@@ -232,14 +232,14 @@ export default function BecomeAPartnerContent({ cmsContent }) {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
-            <button
-              onClick={() => scrollTo("partner-inquiries")}
+            <Link
+              href="/agent-partnership"
               className="group bg-[#2E8234] hover:bg-[#256f2c] text-white px-9 sm:px-11 py-4 sm:py-4.5 rounded-full font-jakarta font-semibold text-base sm:text-[17px] shadow-[0_12px_32px_rgba(46,130,52,0.28)] hover:shadow-[0_16px_42px_rgba(46,130,52,0.42)] hover:scale-[1.03] active:scale-95 transition-all duration-300 flex items-center gap-3 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-white group-hover:rotate-12 transition-transform duration-300" />
               <span>Get in Touch</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
 
             <button
               onClick={() => scrollTo("partner-tracks")}
@@ -341,13 +341,13 @@ export default function BecomeAPartnerContent({ cmsContent }) {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => scrollTo("partner-inquiries")}
+                <Link
+                  href="/agent-partnership"
                   className="w-full py-3 px-5 rounded-xl border border-gray-200 hover:border-[#41B349] hover:bg-[#41B349]/5 text-gray-900 hover:text-[#41B349] font-jakarta font-semibold tracking-[-0.01em] text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Inquire About This Track</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -448,47 +448,17 @@ export default function BecomeAPartnerContent({ cmsContent }) {
          ======================================================== */}
       <Faq title="Frequently Asked Questions (FAQs)" faqs={faqs} />
 
-      {/* ========================================================
-          6. DIRECT SUPPORT & CTA BOX
-         ======================================================== */}
-      <section id="partner-inquiries" className="w-full py-16 sm:py-20 bg-white font-jakarta">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#0D0F12] border border-gray-800 text-white rounded-3xl p-8 sm:p-12 md:p-14 relative overflow-hidden shadow-xl">
-            {/* Top Glowing Green Accent Line */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#41B349] to-transparent opacity-90" />
-            
+      <section id="partner-inquiries" className="w-full bg-white py-16 font-jakarta sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-gray-800 bg-[#0D0F12] p-8 text-white shadow-xl sm:p-12 md:p-14">
+            <div className="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-transparent via-[#41B349] to-transparent opacity-90" />
             <div className="relative z-10 max-w-2xl">
-              <div className="mb-4">
-                <SectionBadge variant="dark">
-                  <Mail className="w-4 h-4 text-[#41B349]" />
-                  <span>DIRECT PARTNERSHIP INQUIRIES</span>
-                </SectionBadge>
-              </div>
-
-              <h2 className="font-display uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-white mb-4 leading-tight">
-                Ready to Grow Together with <HighlightWord>Tech Solutionor?</HighlightWord>
-              </h2>
-
-              <p className="font-jakarta text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
-                Connect directly with our corporate team in Dubai or schedule a strategic briefing to discuss bespoke partner models and commercial opportunities.
-              </p>
-
+              <div className="mb-4"><SectionBadge variant="dark"><Mail className="h-4 w-4 text-[#41B349]" /><span>DIRECT PARTNERSHIP INQUIRIES</span></SectionBadge></div>
+              <h2 className="mb-4 font-display text-2xl uppercase leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">Ready to Grow Together with <HighlightWord>Tech Solutionor?</HighlightWord></h2>
+              <p className="mb-8 text-sm leading-relaxed text-gray-300 sm:text-base">Connect directly with our corporate team in Dubai or schedule a strategic briefing to discuss bespoke partner models and commercial opportunities.</p>
               <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="mailto:info@techsolutionor.com"
-                  className="inline-flex items-center gap-2.5 bg-[#41B349] hover:bg-[#36963D] text-white px-7 py-3.5 rounded-full font-jakarta font-semibold tracking-[-0.01em] text-xs sm:text-sm transition-all duration-300 shadow-lg hover:scale-105"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>info@techsolutionor.com</span>
-                </a>
-
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3.5 rounded-full font-jakarta font-semibold tracking-[-0.01em] text-xs sm:text-sm transition-all duration-200"
-                >
-                  <span>Contact Page</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <a href="mailto:info@techsolutionor.com" className="inline-flex items-center gap-2.5 rounded-full bg-[#41B349] px-7 py-3.5 text-xs font-semibold tracking-[-0.01em] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#36963D] sm:text-sm"><Mail className="h-4 w-4" /><span>info@techsolutionor.com</span></a>
+                <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3.5 text-xs font-semibold tracking-[-0.01em] text-white transition-all duration-200 hover:bg-white/20 sm:text-sm"><span>Contact Page</span><ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
           </div>

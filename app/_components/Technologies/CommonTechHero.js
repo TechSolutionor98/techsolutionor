@@ -26,9 +26,11 @@ const CommonTechHero = ({
   headingClassName = "",
   paragraphClassName = "",
   showPrimaryCta = false,
+  primaryLink,
   quoteButtonStyle = "primary",
 }) => {
   const { openQuote } = useQuote();
+  const PrimaryAction = primaryLink ? "a" : "button";
 
   // Dynamic CMS lookups with fallbacks
   const dynamicLine1 = getCmsVal(cmsContent, titleLine1, cmsPrefix);
@@ -107,7 +109,7 @@ const CommonTechHero = ({
 
         {/* Crisp, Concise Description */}
         {refinedDescription && (
-          <p className="font-jakarta font-normal text-[#525F72] text-base sm:text-lg md:text-[19px] max-w-2xl sm:max-w-3xl mx-auto leading-relaxed mt-6 sm:mt-8 mb-8 sm:mb-10 text-center tracking-[-0.01em]">
+          <p className={`font-jakarta font-normal text-[#525F72] text-base sm:text-lg md:text-[19px] max-w-2xl sm:max-w-3xl mx-auto leading-relaxed mt-6 sm:mt-8 mb-8 sm:mb-10 text-center tracking-[-0.01em] ${paragraphClassName}`}>
             {refinedDescription}
           </p>
         )}
@@ -147,13 +149,15 @@ const CommonTechHero = ({
           )}
 
           {quoteButtonStyle === "primary" ? (
-            <button
-              onClick={openQuote}
+            <PrimaryAction
+              {...(primaryLink ? { href: primaryLink.href } : { onClick: openQuote })}
               className="group bg-[#2E8234] hover:bg-[#256f2c] text-white px-9 sm:px-11 py-4 sm:py-4.5 rounded-full font-jakarta font-semibold text-base sm:text-[17px] shadow-[0_10px_35px_rgba(46,130,52,0.32)] hover:shadow-[0_14px_45px_rgba(46,130,52,0.45)] hover:scale-[1.03] active:scale-95 transition-all duration-300 flex items-center gap-3 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-white group-hover:rotate-12 transition-transform duration-300" />
-              <ButtonText className="text-sm sm:text-base text-white font-semibold">Get Free Quote</ButtonText>
-            </button>
+              <ButtonText className="text-sm sm:text-base text-white font-semibold">
+                {primaryLink?.label ?? "Get Free Quote"}
+              </ButtonText>
+            </PrimaryAction>
           ) : (
             <button
               onClick={openQuote}

@@ -10,6 +10,7 @@ import {
   Mail,
   Calendar,
   Briefcase,
+  Handshake,
   Star,
   MessageSquare,
   ChevronRight,
@@ -37,6 +38,12 @@ function getNotificationIcon(type) {
         icon: UserCheck,
         bgColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
         label: 'Hire Us',
+      };
+    case 'partner':
+      return {
+        icon: Handshake,
+        bgColor: 'bg-green-100 text-green-700 border-green-200',
+        label: 'Partner Application',
       };
     case 'application':
       return {
@@ -92,7 +99,7 @@ export default function NotificationBell() {
   const router = useRouter();
   const { unreadCounts, notifications, markAsRead, markAllAsRead } = useAdminNotifications();
   const [isOpen, setIsOpen] = useState(false);
-  const [categoryFilter, setCategoryFilter] = useState('all'); // 'all' | 'contact' | 'job' | 'review' | 'blog'
+  const [categoryFilter, setCategoryFilter] = useState('all');
   const dropdownRef = useRef(null);
 
   const totalUnread = unreadCounts.total || 0;
@@ -105,8 +112,10 @@ export default function NotificationBell() {
   const unreadEmail = unreadCounts.unreadEmails || 0;
 
   const CATEGORIES = [
+    { id: 'all', label: 'All', icon: Bell, count: totalUnread },
     { id: 'contact', label: 'Contact', icon: Mail, count: unreadContact },
     { id: 'hire', label: 'Hire Us', icon: UserCheck, count: unreadHire },
+    { id: 'partner', label: 'Partners', icon: Handshake, count: unreadCounts.partnerApplications || 0 },
     { id: 'email', label: 'Email', icon: Mail, count: unreadEmail },
     { id: 'job', label: 'Job', icon: Briefcase, count: unreadJob },
     { id: 'review', label: 'Review', icon: Star, count: unreadReview },
@@ -135,7 +144,7 @@ export default function NotificationBell() {
   }, [isOpen]);
 
   const filteredNotifications = useMemo(() => {
-    return notifications.filter(item => {
+    const filtered = notifications.filter(item => {
       // 1. Strictly only unread notifications in the dropdown
       if (item.isRead) {
         return false;
@@ -147,6 +156,9 @@ export default function NotificationBell() {
       }
       if (categoryFilter === 'hire') {
         return item.type === 'hire' || item.type === 'hireUs';
+      }
+      if (categoryFilter === 'partner') {
+        return item.type === 'partner';
       }
       if (categoryFilter === 'email') {
         return item.type === 'email';
@@ -163,10 +175,12 @@ export default function NotificationBell() {
 
       return true;
     });
+    return categoryFilter === 'all' ? filtered.slice(0, 30) : filtered;
   }, [notifications, categoryFilter]);
 
   const handleNotificationClick = (item) => {
-    if (!item.isRead) {
+    // The partner detail view marks the application read once it has loaded.
+    if (!item.isRead && item.type !== 'partner') {
       markAsRead(item.type, item.id || item._id);
     }
     setIsOpen(false);
@@ -201,7 +215,7 @@ export default function NotificationBell() {
 
       {/* Notification Dropdown Panel - Exactly matches the Logout bar's width & fixed height */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 w-full mt-2.5 bg-white rounded-2xl shadow-2xl border border-gray-200/90 z-50 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute top-full left-0 right-0 w-full max-h-[calc(100dvh-5rem)] mt-2.5 bg-white rounded-2xl shadow-2xl border border-gray-200/90 z-50 overflow-y-auto flex flex-col animate-in fade-in zoom-in-95 duration-150">
           {/* Top arrow indicator aligned with bell */}
           <div className="absolute -top-1.5 left-[22.5px] w-3 h-3 bg-gray-50 border-t border-l border-gray-200/90 rotate-45 pointer-events-none" />
 
@@ -233,34 +247,9 @@ export default function NotificationBell() {
             )}
           </div>
 
-          {/* Row 1: All Filter Tab */}
-          <div className="px-3.5 pt-2 pb-1.5 flex items-center justify-between border-b border-gray-100 text-xs font-semibold flex-shrink-0">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter('all')}
-              className={`pb-1 border-b-2 transition-all cursor-pointer ${
-                categoryFilter === 'all'
-                  ? 'border-[#34953C] text-[#34953C] font-bold'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
-              }`}
-            >
-              All ({totalUnread})
-            </button>
-
-            {categoryFilter !== 'all' && (
-              <button
-                type="button"
-                onClick={() => setCategoryFilter('all')}
-                className="text-[11px] text-gray-500 hover:text-[#34953C] font-medium transition-colors cursor-pointer"
-              >
-                Clear filter
-              </button>
-            )}
-          </div>
-
-          {/* Row 2: Category Filter Buttons */}
+          {/* Category filters */}
           <div className="px-3 py-2 bg-gray-50/70 border-b border-gray-100 flex-shrink-0">
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               {CATEGORIES.map(cat => {
                 const isActive = categoryFilter === cat.id;
                 const CatIcon = cat.icon;
@@ -268,15 +257,16 @@ export default function NotificationBell() {
                   <button
                     key={cat.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => handleCategoryClick(cat.id)}
-                    className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                    className={`flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
                       isActive
                         ? 'bg-[#34953C] text-white shadow-xs font-bold'
                         : 'bg-white text-gray-700 hover:bg-gray-100/90 border border-gray-200/90'
                     }`}
                     title={`Filter by ${cat.label} (${cat.count} unread)`}
                   >
-                    <CatIcon className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                    <CatIcon className={`w-3.5 h-3.5 flex-shrink-0 ${cat.count > 9 ? 'sm:hidden' : ''} ${isActive ? 'text-white' : 'text-gray-500'}`} />
                     <span className="truncate">{cat.label}</span>
                     <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full flex-shrink-0 ${
                       isActive
@@ -294,7 +284,7 @@ export default function NotificationBell() {
           </div>
 
           {/* Notification Items List - Fixed height matching scrolling limit */}
-          <div className="h-[360px] overflow-y-auto divide-y divide-gray-100 flex-shrink-0">
+          <div className="h-[360px] min-h-24 overflow-y-auto divide-y divide-gray-100">
             {filteredNotifications.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center py-10 px-4 text-center">
                 <div className="w-10 h-10 rounded-full bg-emerald-50 text-[#34953C] mx-auto flex items-center justify-center mb-2">
@@ -328,6 +318,11 @@ export default function NotificationBell() {
                 return (
                   <div
                     key={`${item.type}_${item.id || item._id}`}
+                    role="link"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter') handleNotificationClick(item);
+                    }}
                     onClick={() => handleNotificationClick(item)}
                     className={`p-3 transition-colors cursor-pointer flex items-start gap-3 relative hover:bg-gray-50/90 ${
                       isUnread ? 'bg-green-50/40' : 'bg-white'
@@ -381,11 +376,11 @@ export default function NotificationBell() {
             </Link>
 
             <Link
-              href="/admin/applications"
+              href={categoryFilter === 'partner' ? '/admin/partner-applications' : '/admin/applications'}
               onClick={() => setIsOpen(false)}
               className="text-gray-500 hover:text-gray-800 text-[11px] flex items-center gap-1"
             >
-              <span>Applications</span>
+              <span>{categoryFilter === 'partner' ? 'Partner Applications' : 'Applications'}</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
           </div>
