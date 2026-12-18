@@ -63,7 +63,7 @@ function PartnerIntroduction({ agentPartnership }) {
         <ShieldCheck aria-hidden="true" className="size-5 shrink-0" />
         {agentPartnership ? "Tech Solutionor Agent Partnership" : "Tech Solutionor Partner Network"}
       </div>
-      <h2 id="partner-intro-title" className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+      <h2 id="partner-intro-title" className="mt-4 text-balance font-display text-3xl uppercase leading-[1.02] tracking-tight text-slate-900 sm:text-4xl">
         {agentPartnership ? <>Apply for <span className="block text-[#247B2A]">agent partnership</span></> : "Start your partnership application"}
       </h2>
       <p className="mt-3 max-w-md text-base leading-7 text-slate-600">
@@ -97,7 +97,7 @@ function PartnerPolicies() {
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#247B2A]">
         <ShieldCheck className="size-5" aria-hidden="true" /> Important notes
       </div>
-      <h2 id="policies-heading" className="mt-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+      <h2 id="policies-heading" className="mt-3 font-display text-xl uppercase tracking-tight text-slate-900 sm:text-2xl">
         Partner policies and agreement<span aria-hidden="true" className="ml-1 text-red-600">*</span>
       </h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">Review each policy before signing your application.</p>
@@ -446,7 +446,7 @@ export default function PartnerApplicationForm({ agentPartnership = false }) {
                       <span className={`h-1.5 w-6 rounded-full ${step === 2 ? "bg-[#36963D]" : "bg-slate-200"}`} />
                     </span>
                   </p>
-                  <h3 className="mt-1.5 text-xl font-bold text-slate-900 sm:text-2xl">{step === 1 ? "Your profile" : "Payout & agreement"}</h3>
+                  <h3 className="mt-1.5 font-display text-xl uppercase tracking-tight text-slate-900 sm:text-2xl">{step === 1 ? "Your profile" : "Payout & agreement"}</h3>
                   <p className="mt-1 text-sm text-slate-600">{step === 1 ? "Enter your details and verify your email." : "Add payout details and review the application terms."}</p>
                 </div>
                 {step === 1 && (

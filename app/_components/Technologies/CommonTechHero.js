@@ -17,6 +17,7 @@ const CommonTechHero = ({
   titleLine1,
   titleLine2,
   titleAccent,
+  inlineTitleAccent = false,
   description,
   image,
   imageAlt = "Technology Specialist",
@@ -95,11 +96,14 @@ const CommonTechHero = ({
               {cleanLine1}
             </span>
             {cleanLine2 && (
-              <span className="block mt-1.5 sm:mt-2.5 text-[#0D0F12]/95">
+              <span className={`block mt-1.5 sm:mt-2.5 text-[#0D0F12]/95 ${inlineTitleAccent ? "sm:whitespace-nowrap" : ""}`}>
                 {cleanLine2}
+                {inlineTitleAccent && cleanLine3 && (
+                  <> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#247529] via-[#41B349] to-[#2E8234] italic font-display">{cleanLine3}</span></>
+                )}
               </span>
             )}
-            {cleanLine3 && (
+            {cleanLine3 && !inlineTitleAccent && (
               <span className="block mt-2 sm:mt-3.5 text-transparent bg-clip-text bg-gradient-to-r from-[#247529] via-[#41B349] to-[#2E8234] italic font-display">
                 {cleanLine3}
               </span>
