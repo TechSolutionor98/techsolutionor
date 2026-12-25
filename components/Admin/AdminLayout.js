@@ -107,6 +107,7 @@ function AdminLayoutContent({ children, title = '' }) {
   const [loading, setLoading] = useState(true);
   const [openDropdowns, setOpenDropdowns] = useState({
     inquiries: true,
+    partnership: true,
     content_seo: true,
     blogs: false,
     system: false,

@@ -1,0 +1,50 @@
+export const PARTNERSHIP_CATEGORIES = [
+  {
+    id: "agency-referral",
+    model: "Agency & Referral Partner",
+    title: "Agency & Referral Partner",
+    eyebrow: "For business referrals and trusted connections",
+    summary: "Turn your professional network into new business opportunities by connecting clients with Tech Solutionor's technology solutions.",
+    audience: "Digital agencies, business consultants, freelancers, sales professionals, and independent business advisors with a network of potential clients.",
+    businessModel: "Refer clients who need technology solutions, while Tech Solutionor handles project discovery, planning, and technical delivery. Earn eligible referral commissions based on mutually agreed partnership terms.",
+    opportunities: ["Client referrals and business introductions", "New technology project opportunities", "Client discovery and proposal collaboration", "Long-term referral relationships"],
+    benefits: ["Referral-based earning opportunities", "Access to multidisciplinary technology expertise", "Dedicated project discovery and delivery support", "Clearly defined referral and commercial terms"],
+  },
+  {
+    id: "white-label",
+    model: "White-Label Co-Engineering",
+    title: "White-Label Co-Engineering",
+    eyebrow: "For agencies and growing delivery teams",
+    summary: "Expand your service offerings and deliver technology solutions under your own brand with Tech Solutionor as your trusted technical delivery partner.",
+    audience: "Digital agencies, software houses, IT consultancies, and businesses looking to expand their technical capabilities and project delivery capacity.",
+    businessModel: "You manage your brand and client relationships while Tech Solutionor provides technical expertise, development resources, and project delivery support. Project scope, confidentiality, responsibilities, and commercial terms are mutually agreed before work begins.",
+    opportunities: ["White-label software and web development", "Dedicated engineering collaboration", "Project outsourcing and joint delivery", "Expansion into new technology services"],
+    benefits: ["Deliver solutions under your own brand", "Access flexible technical resources", "Maintain ownership of your client relationships", "Scale your delivery capacity without expanding your in-house team"],
+  },
+  {
+    id: "technology-cloud",
+    model: "Technology & Cloud Integration",
+    title: "Technology & Cloud Integration",
+    eyebrow: "For technology and innovation partners",
+    summary: "Combine your technology expertise with Tech Solutionor to build connected systems, integrate digital platforms, and deliver scalable cloud-based solutions.",
+    audience: "Technology companies, SaaS providers, IT solution providers, cloud service providers, software development teams, and system integration specialists.",
+    businessModel: "Collaborate with Tech Solutionor on technology projects, software integrations, and cloud solutions. Both partners contribute their expertise while agreeing on technical responsibilities, project scope, customer ownership, and commercial terms.",
+    opportunities: ["API and software integrations", "Cloud infrastructure and platform solutions", "Joint software and product development", "System architecture and digital transformation"],
+    benefits: ["Access complementary technology expertise", "Expand your integration and development capabilities", "Collaborate on complex technology projects", "Unlock new joint business opportunities"],
+  },
+  {
+    id: "regional-reseller",
+    model: "Regional Reseller & Channel Partner",
+    title: "Regional Reseller & Channel Partner",
+    eyebrow: "For market expansion and regional growth",
+    summary: "Expand your market presence by bringing Tech Solutionor's technology solutions to businesses in your region and building new opportunities through a collaborative channel partnership.",
+    audience: "Regional businesses, technology resellers, IT service providers, business consultancies, and channel partners with established local market connections.",
+    businessModel: "Promote and resell approved Tech Solutionor services within your market while collaborating with our team on client requirements, sales opportunities, and solution delivery. Market coverage, responsibilities, and commercial terms are mutually agreed.",
+    opportunities: ["Regional sales and business development", "Technology service reselling and distribution", "New client acquisition and market expansion", "Channel and business network development"],
+    benefits: ["Expand your technology service portfolio", "Access sales and technical collaboration", "Build stronger relationships in your local market", "Create long-term regional business opportunities"],
+  },
+];
+
+export const PARTNERSHIP_CATEGORY_BY_ID = Object.fromEntries(
+  PARTNERSHIP_CATEGORIES.map((category) => [category.id, category]),
+);

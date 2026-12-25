@@ -140,6 +140,65 @@ body {
   user-select: text;
 }
 
+/* Partnership hero headings stay inside narrow mobile viewports. */
+.partner-landing h1,
+.tech-common-hero h1 {
+  width: calc(100vw - 2rem);
+  max-width: calc(100vw - 2rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.partner-landing h2 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .partner-landing h1 span,
+  .tech-common-hero h1 span {
+    display: inline;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 639px) {
+  .partner-landing h1,
+  .tech-common-hero h1 {
+    font-size: 1.25rem !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.02em !important;
+  }
+}
+
+/* Keep the application hero readable on narrow screens without changing the landing-page composition. */
+@media (max-width: 639px) {
+  .agent-partnership-hero h1 {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 1rem;
+    font-size: clamp(1.5rem, 7.5vw, 2rem) !important;
+    line-height: 0.98 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .agent-partnership-hero h1 span {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal !important;
+  }
+
+  .agent-partnership-hero p {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 1rem;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Ensure all text and content elements are selectable and copyable across the website */
 *,
 *::before,

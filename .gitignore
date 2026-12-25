@@ -42,3 +42,11 @@ next-env.d.ts
 
 # user uploads
 /public/uploads/hire-documents/
+
+# Local Phase 03.1 browser/test runtime artifacts
+/scratch/chrome-*/
+/scratch/phase031-*.jsonl
+/scratch/phase031-*.txt
+
+# Local phase screenshots and test artifacts
+/output/

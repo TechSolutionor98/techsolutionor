@@ -26,6 +26,7 @@ const CommonTechHero = ({
   onCtaClick,
   headingClassName = "",
   paragraphClassName = "",
+  heroClassName = "",
   showPrimaryCta = false,
   primaryLink,
   quoteButtonStyle = "primary",
@@ -61,7 +62,7 @@ const CommonTechHero = ({
   const refinedDescription = getCleanDescription(dynamicDesc);
 
   return (
-    <section className="relative w-full bg-[#FFFFFF] text-[#0D0F12] overflow-hidden pt-8 sm:pt-12 md:pt-14 lg:pt-16 pb-16 sm:pb-24 md:pb-28 lg:pb-32 select-none">
+    <section className={`tech-common-hero relative w-full bg-[#FFFFFF] text-[#0D0F12] overflow-hidden pt-8 sm:pt-12 md:pt-14 lg:pt-16 pb-16 sm:pb-24 md:pb-28 lg:pb-32 select-none ${heroClassName}`}>
 
       {/* Subtle Geometric Background Corner Accent */}
       <div className="absolute top-0 left-0 opacity-75 sm:opacity-80 pointer-events-none [mask-image:linear-gradient(135deg,black_70%,transparent_100%)]">
@@ -91,7 +92,7 @@ const CommonTechHero = ({
 
         {/* --- Monumental Headline Architecture matching Web Dev Services --- */}
         <div className="w-full max-w-5xl xl:max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
-          <h1 className={`font-display uppercase tracking-[-0.035em] text-[#0D0F12] text-3xl min-[360px]:text-4xl min-[420px]:text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] leading-[0.95] sm:leading-[0.92] text-center w-full ${headingClassName || ""}`}>
+          <h1 className={`mx-auto max-w-[calc(100vw-2rem)] break-words font-display uppercase tracking-[-0.035em] text-[#0D0F12] text-3xl min-[360px]:text-4xl min-[420px]:text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] leading-[0.95] sm:leading-[0.92] text-center w-full ${headingClassName || ""}`}>
             <span className="block text-[#0D0F12]">
               {cleanLine1}
             </span>

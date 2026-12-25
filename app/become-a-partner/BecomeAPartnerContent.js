@@ -1,470 +1,125 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import TechBg from "@/components/Images/technologybannerbg.svg";
 import TechHeroConstellation from "@/app/_components/Technologies/TechHeroConstellation";
-import {
-  Handshake,
-  Users,
-  ArrowRight,
-  CheckCircle2,
-  TrendingUp,
-  Code2,
-  Share2,
-  Building2,
-  ShieldCheck,
-  Zap,
-  DollarSign,
-  Layers,
-  Headphones,
-  Mail,
-  Clock,
-  Sparkles
-} from "lucide-react";
 import Faq from "@/components/Faq/Faq";
-import { getCmsVal } from "@/lib/api-helper";
 import { SectionBadge, HighlightWord } from "@/components/Typography";
+import {
+  ArrowRight,
+  BarChart3,
+  BriefcaseBusiness,
+  Building2,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Cloud,
+  Code2,
+  Handshake,
+  Layers3,
+  LayoutDashboard,
+  Link2,
+  LockKeyhole,
+  Megaphone,
+  Network,
+  PenTool,
+  Search,
+  ServerCog,
+  ShieldCheck,
+  Smartphone,
+  Users,
+  UsersRound,
+} from "lucide-react";
+import { PARTNERSHIP_CATEGORIES } from "./partnershipCategories";
 
-export default function BecomeAPartnerContent({ cmsContent }) {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const yOffset = -80;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
+const serviceLinks = [
+  ["Web Development", "/services/web-development", Code2],
+  ["Mobile App Development", "/services/app-development", Smartphone],
+  ["Custom Software", "/services/software-development", ServerCog],
+  ["E-Commerce Solutions", "/services/ecommerce-development", Layers3],
+  ["UI/UX & Graphic Design", "/services/graphic-design", PenTool],
+  ["Cloud & Integrations", "/services/software-development", Cloud],
+  ["Digital Marketing", "/services/digital-marketing", Megaphone],
+  ["SEO & Lead Generation", "/services/search-engine-optimization", Search],
+];
 
-  const partnerTracks = [
-    {
-      id: "referral",
-      title: "Agency & Referral Partner",
-      badge: "HIGHEST COMMISSIONS",
-      icon: <TrendingUp className="w-6 h-6 text-[#36963D]" />,
-      summary: "Ideal for creative agencies, consultancies, and independent advisors looking to monetize client opportunities.",
-      benefits: [
-        "Earn up to 20%–25% commission on closed project contracts",
-        "Recurring commissions on retainer & maintenance agreements",
-        "Zero delivery overhead — our senior team handles the entire technical lifecycle",
-        "Transparent milestone payout reporting & automated wire transfers"
-      ]
-    },
-    {
-      id: "white-label",
-      title: "White-Label Co-Engineering",
-      badge: "SCALE YOUR TEAM",
-      icon: <Code2 className="w-6 h-6 text-[#36963D]" />,
-      summary: "Expand your technical capacity instantly without hiring overhead. We build under your brand under strict NDAs.",
-      benefits: [
-        "Senior React, Next.js, Node.js, Laravel, Python & Mobile engineers",
-        "100% white-label: your client only sees your agency branding",
-        "Direct integration into your Slack, Teams, Jira, or ClickUp workflows",
-        "Predictable sprint pricing with flexible dedicated team allocations"
-      ]
-    },
-    {
-      id: "technology",
-      title: "Technology & Cloud Integration",
-      badge: "ECOSYSTEM EXPANSION",
-      icon: <Share2 className="w-6 h-6 text-[#36963D]" />,
-      summary: "For SaaS providers, cloud vendors, and CRM/ERP platforms seeking vetted implementation partners.",
-      benefits: [
-        "Expert API integrations, custom middleware, and cloud migrations",
-        "Joint go-to-market initiatives, case studies, and co-marketing",
-        "Dedicated pre-sales technical architects to assist your enterprise deals",
-        "Bilateral referral flow: we recommend your platform to our clients"
-      ]
-    },
-    {
-      id: "reseller",
-      title: "Regional Reseller & Channel Partner",
-      badge: "ENTERPRISE DISTRIBUTION",
-      icon: <Building2 className="w-6 h-6 text-[#36963D]" />,
-      summary: "Distribute Tech Solutionor’s proprietary software solutions, POS systems, and custom tech suites in your region.",
-      benefits: [
-        "Generous wholesale margins & exclusive territory distribution rights",
-        "Complete pre-sales kits, pitch decks, and technical documentation",
-        "Joint bidding support on government, enterprise, and public tenders",
-        "Tier-2 and Tier-3 engineering support direct from our Dubai engineering hub"
-      ]
-    }
-  ];
+const processSteps = [
+  ["01", "Explore Our Programs", "Discover our four partnership models and find the opportunities that align with your business goals."],
+  ["02", "Choose Your Partnership", "Select the partnership program that best matches your expertise, business model, and growth ambitions."],
+  ["03", "Submit Your Application", "Complete your partnership application as an individual or company with the required business and contact information."],
+  ["04", "Verification & Approval", "Verify your email and let our partnership team review your application, eligibility, and business objectives."],
+  ["05", "Partner Onboarding", "Once approved, complete your onboarding, agree on partnership terms, and prepare for partner portal access when available."],
+  ["06", "Develop Business Opportunities", "Identify new client opportunities and collaborate with our team on technology solutions, proposals, and project delivery."],
+  ["07", "Expand Your Network", "Strengthen your business relationships, reach new clients, and explore network expansion opportunities within your partnership model."],
+  ["08", "Grow Together", "Build long-term business opportunities, track your progress through available channels, and benefit from your agreed commercial arrangements."],
+];
 
-  const valueProps = [
-    {
-      icon: <ShieldCheck className="w-6 h-6 text-[#36963D]" />,
-      title: "Ironclad NDA & Client Protection",
-      description: "Your clients remain 100% yours. We operate under stringent non-disclosure and non-compete agreements recognized globally and under UAE PDPL law."
-    },
-    {
-      icon: <Zap className="w-6 h-6 text-[#36963D]" />,
-      title: "Elite Engineering Standards",
-      description: "Clean code architectures, CI/CD automated test suites, and modern tech stacks (Next.js, React, Node.js, Python, Flutter, Swift, Laravel) delivering enterprise-grade performance."
-    },
-    {
-      icon: <Users className="w-6 h-6 text-[#36963D]" />,
-      title: "Dedicated Partner Success Director",
-      description: "Get direct access to a dedicated senior manager who joins pre-sales discovery calls, crafts technical proposals, and accelerates deal velocity."
-    },
-    {
-      icon: <DollarSign className="w-6 h-6 text-[#36963D]" />,
-      title: "Transparent & Guaranteed Payouts",
-      description: "No hidden deductions. Payouts are tied directly to agreed project milestones, paid promptly via swift global wire transfer or preferred currency."
-    },
-    {
-      icon: <Layers className="w-6 h-6 text-[#36963D]" />,
-      title: "Agile Sprints & Live Staging",
-      description: "Weekly sprint demos, transparent kanban boards, and accessible staging environments give you and your clients total visibility at every step."
-    },
-    {
-      icon: <Headphones className="w-6 h-6 text-[#36963D]" />,
-      title: "24/7 Global Delivery & Support",
-      description: "Headquartered in Dubai, UAE with round-the-clock development and maintenance support spanning North America, Europe, Middle East, and Asia."
-    }
-  ];
+const portalTabs = [
+  ["overview", "Overview", LayoutDashboard],
+  ["clients", "Clients & leads", Users],
+  ["projects", "Projects", BriefcaseBusiness],
+  ["network", "Sub-agents", Network],
+  ["earnings", "Earnings", BarChart3],
+];
 
-  const steps = [
-    {
-      step: "01",
-      title: "Submit Partner Inquiry",
-      desc: "Connect with our corporate team with your agency/company overview and preferred partnership model."
-    },
-    {
-      step: "02",
-      title: "Discovery Alignment",
-      desc: "A strategic briefing with our Partnerships Director to agree on commission tiers, margins, and operating workflows."
-    },
-    {
-      step: "03",
-      title: "Onboarding & Mutual NDA",
-      desc: "Sign our bilateral NDA and partnership agreement, and receive our partner toolkit, pitch decks, and technical playbooks."
-    },
-    {
-      step: "04",
-      title: "Collaborate & Earn",
-      desc: "Submit client referrals or kick off white-label sprint deliveries with full confidence and ongoing executive support."
-    }
-  ];
+const portalContent = {
+  overview: ["24", "Active opportunities", [["Northstar Commerce", "Discovery", "This week"], ["Vertex Systems", "Proposal", "Awaiting review"], ["Atlas Retail", "Delivery", "On track"]]],
+  clients: ["18", "Tracked contacts", [["Northstar Commerce", "Referral", "Qualified"], ["Vertex Systems", "Inbound", "New lead"], ["Atlas Retail", "Existing client", "Active"]]],
+  projects: ["07", "Projects in view", [["Atlas Retail", "POS platform", "72% complete"], ["Cedar Health", "Web application", "In discovery"], ["Nova Group", "SEO growth", "Monthly"]]],
+  network: ["06", "Authorized sub-agents", [["A. Khan", "Main agent", "Active"], ["S. Malik", "Sub-agent", "3 opportunities"], ["R. Ahmed", "Sub-agent", "Awaiting review"]]],
+  earnings: ["12", "Approved payout records", [["Q2 referral", "Approved terms", "Recorded"], ["March project", "Milestone", "Pending policy"], ["January support", "Retainer", "Recorded"]]],
+};
 
-  const faqs = [
-    {
-      question: "How are referral commissions structured and paid?",
-      answer: "Referral commissions range between 15% and 25% of the total net contract value, depending on project scale and partnership tier. Commissions are paid out in installments directly matching client payment milestones via global bank transfer. For recurring retainer agreements, commissions continue for up to 12 months."
-    },
-    {
-      question: "How does white-label co-engineering work?",
-      answer: "Under white-label arrangements, Tech Solutionor acts as your silent, back-office engineering department. Our developers can work using your company email domains, attend client sprint reviews under your brand name, and communicate strictly within your designated Slack or Teams channels. Our brand is never disclosed."
-    },
-    {
-      question: "Are there any fees or minimum commitments to join?",
-      answer: "No. Joining the Tech Solutionor Partner Network is 100% free of charge. There are no registration fees, monthly subscription costs, or rigid quotas required to maintain your active partner status."
-    },
-    {
-      question: "What services and technologies can we offer through Tech Solutionor?",
-      answer: "Partners have full access to our multi-disciplinary engineering suite, including custom web application development (Next.js, React, Node.js, Laravel), iOS & Android mobile apps (Swift, Kotlin, Flutter), enterprise software & CRM/POS systems, cloud DevOps (AWS, GCP, Azure), UI/UX product design, and technical SEO & digital marketing."
-    },
-    {
-      question: "Can Tech Solutionor assist with pre-sales client pitches?",
-      answer: "Yes! Our senior solutions architects and technical leads are available to join your client discovery sessions, review system requirements, and prepare detailed technical proposals and scopes of work to help you win high-ticket contracts."
-    },
-    {
-      question: "How quickly can we finalize the partnership and start submitting deals?",
-      answer: "Most partners are onboarded within 48 hours. Once you submit the application, we hold a brief alignment call, execute mutual NDAs digitally, and you can begin submitting client leads or requesting white-label sprint capacity immediately."
-    }
-  ];
+function PortalPreview() {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [metric, metricLabel, rows] = portalContent[activeTab];
+  const activeLabel = portalTabs.find(([id]) => id === activeTab)?.[1];
 
   return (
-    <div className="w-full bg-[#FFFFFF] text-[#111827] min-h-screen">
-      
-      {/* ========================================================
-          1. HERO SECTION (Seamless transition, no separator border)
-         ======================================================== */}
-      {/* 1. HERO SECTION */}
-      <section className="relative w-full bg-[#FFFFFF] text-[#0D0F12] overflow-hidden pt-8 sm:pt-12 md:pt-14 lg:pt-16 pb-16 sm:pb-24 md:pb-28 lg:pb-32 select-none border-b border-gray-100/80">
-
-        {/* Subtle Geometric Background Corner Accent */}
-        <div className="absolute top-0 left-0 opacity-75 sm:opacity-80 pointer-events-none [mask-image:linear-gradient(135deg,black_70%,transparent_100%)]">
-          <Image
-            src={TechBg}
-            alt="Partner Geometric Background"
-            width={420}
-            height={420}
-            className="w-[340px] object-contain"
-          />
+    <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#111b15] p-3 shadow-[0_30px_80px_rgba(15,23,42,0.24)] sm:p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#17251b]">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-3"><span className="grid size-8 place-items-center rounded-lg bg-[#41B349] text-white"><LayoutDashboard className="size-4" /></span><span className="font-semibold text-white">Partner workspace</span></div>
+          <span className="rounded-full border border-[#41B349]/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8fe19a]">Planned preview</span>
         </div>
-
-        {/* Animated Constellation Graph Network (Green & Black on White Background) */}
-        <TechHeroConstellation />
-
-        <div className="relative z-10 max-w-[1340px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 text-center flex flex-col items-center justify-center">
-          {/* Modern Pill Badge */}
-          <div className="mb-6 sm:mb-8 flex justify-center">
-            <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#41B349]/[0.08] border border-[#41B349]/25 text-[#247B2A] text-xs sm:text-[13px] font-jakarta font-semibold tracking-wider uppercase shadow-xs">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#41B349] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2E8234]"></span>
-              </span>
-              <span>{getCmsVal(cmsContent, "GLOBAL PARTNERSHIP NETWORK • WORLDWIDE", "partnerhero")}</span>
-            </div>
-          </div>
-
-          {/* --- Monumental Headline Architecture matching Services --- */}
-          <div className="w-full max-w-5xl xl:max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
-            <h1 className="font-display uppercase tracking-[-0.035em] text-[#0D0F12] text-3xl min-[360px]:text-4xl min-[420px]:text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] leading-[0.95] sm:leading-[0.92] text-center w-full">
-              <span className="block text-[#0D0F12]">Scale Faster, Earn More:</span>
-              <span className="block mt-1.5 sm:mt-2.5 text-[#0D0F12]/95">Strategic Agency & Referral</span>
-              <span className="block mt-2 sm:mt-3.5 text-transparent bg-clip-text bg-gradient-to-r from-[#247529] via-[#41B349] to-[#2E8234] italic font-display">
-                Technology Partnerships.
-              </span>
-            </h1>
-          </div>
-
-          {/* Crisp, Concise Description */}
-          <p className="font-jakarta font-normal text-[#525F72] text-base sm:text-lg md:text-[19px] max-w-2xl sm:max-w-3xl mx-auto leading-relaxed mt-6 sm:mt-8 mb-8 sm:mb-10 text-center tracking-[-0.01em]">
-            {getCmsVal(
-              cmsContent,
-              "Collaborate with Tech Solutionor to expand your technical delivery capacity, monetize high-value enterprise referrals, or deliver white-label custom software, web apps, and digital solutions with guaranteed quality.",
-              "partnerhero"
-            )}
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
-            <Link
-              href="/agent-partnership"
-              className="group bg-[#2E8234] hover:bg-[#256f2c] text-white px-9 sm:px-11 py-4 sm:py-4.5 rounded-full font-jakarta font-semibold text-base sm:text-[17px] shadow-[0_12px_32px_rgba(46,130,52,0.28)] hover:shadow-[0_16px_42px_rgba(46,130,52,0.42)] hover:scale-[1.03] active:scale-95 transition-all duration-300 flex items-center gap-3 cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-white group-hover:rotate-12 transition-transform duration-300" />
-              <span>Get in Touch</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            <button
-              onClick={() => scrollTo("partner-tracks")}
-              className="bg-transparent hover:bg-[#2E8234]/10 text-[#0D0F12] hover:text-[#2E8234] border-2 border-[#0D0F12]/20 hover:border-[#2E8234] px-8 sm:px-9 py-3.5 sm:py-4 rounded-full font-jakarta font-semibold text-base transition-all duration-300 cursor-pointer flex items-center gap-2"
-            >
-              Explore Partner Tracks
-            </button>
-          </div>
-
-          {/* Key Metric Highlight Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto text-left font-jakarta">
-            <div className="bg-white/80 rounded-2xl p-5 border border-gray-200/90 shadow-2xs backdrop-blur-sm">
-              <div className="font-display uppercase tracking-tight text-2xl sm:text-3xl text-[#2E8234] mb-1">
-                Up to 25%
-              </div>
-              <p className="font-jakarta text-xs sm:text-sm font-semibold text-gray-900">Referral Commission</p>
-              <p className="font-jakarta text-[11px] text-gray-500 mt-0.5">High-margin payouts on closed contracts</p>
-            </div>
-
-            <div className="bg-white/80 rounded-2xl p-5 border border-gray-200/90 shadow-2xs backdrop-blur-sm">
-              <div className="font-display uppercase tracking-tight text-2xl sm:text-3xl text-[#0D0F12] mb-1">
-                100%
-              </div>
-              <p className="font-jakarta text-xs sm:text-sm font-semibold text-gray-900">White-Label Delivery</p>
-              <p className="font-jakarta text-[11px] text-gray-500 mt-0.5">Strict NDAs &amp; client confidentiality</p>
-            </div>
-
-            <div className="bg-white/80 rounded-2xl p-5 border border-gray-200/90 shadow-2xs backdrop-blur-sm">
-              <div className="font-display uppercase tracking-tight text-2xl sm:text-3xl text-[#0D0F12] mb-1">
-                48 Hours
-              </div>
-              <p className="font-jakarta text-xs sm:text-sm font-semibold text-gray-900">Rapid Onboarding</p>
-              <p className="font-jakarta text-[11px] text-gray-500 mt-0.5">Quick NDA &amp; immediate project kickoff</p>
-            </div>
-
-            <div className="bg-white/80 rounded-2xl p-5 border border-gray-200/90 shadow-2xl backdrop-blur-sm">
-              <div className="font-display uppercase tracking-tight text-2xl sm:text-3xl text-[#2E8234] mb-1">
-                UAE &amp; Global
-              </div>
-              <p className="font-jakarta text-xs sm:text-sm font-semibold text-gray-900">International Reach</p>
-              <p className="font-jakarta text-[11px] text-gray-500 mt-0.5">Dubai HQ with worldwide coverage</p>
-            </div>
-          </div>
+        <div className="grid md:grid-cols-[180px_1fr]">
+          <aside className="border-b border-white/10 p-3 md:border-b-0 md:border-r"><p className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Authorized modules</p><div className="flex gap-1 overflow-x-auto md:block md:space-y-1">{portalTabs.map(([id, label, Icon]) => <button key={id} type="button" onClick={() => setActiveTab(id)} aria-pressed={activeTab === id} className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 text-left text-xs font-medium transition md:w-full ${activeTab === id ? "bg-[#41B349] text-white" : "text-slate-300 hover:bg-white/5"}`}><Icon className="size-4" />{label}</button>)}</div></aside>
+          <div className="min-w-0 p-4 sm:p-5"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs text-slate-400">Good morning, partner</p><h3 className="mt-1 font-display text-2xl uppercase tracking-tight text-white sm:text-3xl">{activeLabel}</h3></div><span className="text-[11px] text-slate-500">Illustrative data only</span></div><div className="mt-5 grid gap-3 sm:grid-cols-3"><div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><p className="text-[11px] text-slate-400">{metricLabel}</p><p className="mt-2 font-display text-3xl text-[#8fe19a]">{metric}</p></div><div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><p className="text-[11px] text-slate-400">Partner status</p><p className="mt-2 text-sm font-semibold text-white">Authorized access</p></div><div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><p className="text-[11px] text-slate-400">Workspace</p><p className="mt-2 text-sm font-semibold text-white">Planned portal</p></div></div><div className="mt-4 overflow-hidden rounded-xl border border-white/10"><div className="grid grid-cols-[1.3fr_1fr_0.8fr] border-b border-white/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500"><span>Record</span><span>Type</span><span>Status</span></div>{rows.map((row) => <div key={row.join("-")} className="grid grid-cols-[1.3fr_1fr_0.8fr] border-b border-white/5 px-3 py-3 text-xs text-slate-300 last:border-b-0"><span className="truncate pr-2 text-white">{row[0]}</span><span className="truncate pr-2">{row[1]}</span><span className="truncate text-[#8fe19a]">{row[2]}</span></div>)}</div></div>
         </div>
-      </section>
-
-      {/* ========================================================
-          2. PARTNERSHIP TRACKS / MODELS
-         ======================================================== */}
-      <section id="partner-tracks" className="w-full py-16 sm:py-20 md:py-24 bg-gray-50/50 font-jakarta">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-4 sm:mb-5 flex justify-center">
-              <SectionBadge variant="light">
-                <Layers className="w-4 h-4 text-[#41B349]" />
-                <span>TAILORED COLLABORATION</span>
-              </SectionBadge>
-            </div>
-            <h2 className="font-display uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-[#0D0F12] mb-4">
-              Choose the Partnership <HighlightWord>Model That Fits You</HighlightWord>
-            </h2>
-            <p className="font-jakarta text-[#4A5568] text-sm sm:text-base leading-relaxed">
-              Whether you want to refer enterprise deals, expand your agency’s development capacity under your own brand, or resell proprietary software, we have a structured program built for your growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {partnerTracks.map((track) => (
-              <div 
-                key={track.id}
-                className="bg-white rounded-3xl p-7 sm:p-9 border border-gray-200/90 shadow-[0_4px_24px_rgba(0,0,0,0.02)] flex flex-col justify-between hover:shadow-md hover:border-[#41B349]/40 transition-all duration-300"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-[#41B349]/10 flex items-center justify-center">
-                      {track.icon}
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-[11px] font-bold tracking-wide uppercase font-jakarta">
-                      {track.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display uppercase tracking-tight text-xl sm:text-2xl text-[#0D0F12] mb-3">
-                    {track.title}
-                  </h3>
-
-                  <p className="text-[#4A5568] text-sm leading-relaxed mb-6 font-jakarta">
-                    {track.summary}
-                  </p>
-
-                  <div className="space-y-3 mb-8">
-                    {track.benefits.map((b, idx) => (
-                      <div key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-4 h-4 text-[#41B349] shrink-0 mt-0.5" />
-                        <span className="text-xs sm:text-[13.5px] text-gray-700 leading-snug font-jakarta">{b}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  href="/agent-partnership"
-                  className="w-full py-3 px-5 rounded-xl border border-gray-200 hover:border-[#41B349] hover:bg-[#41B349]/5 text-gray-900 hover:text-[#41B349] font-jakarta font-semibold tracking-[-0.01em] text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Inquire About This Track</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================
-          3. WHY PARTNER WITH TECH SOLUTIONOR (Value Props)
-         ======================================================== */}
-      <section className="w-full py-16 sm:py-20 md:py-24 bg-white font-jakarta">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-4 sm:mb-5 flex justify-center">
-              <SectionBadge variant="light">
-                <Sparkles className="w-4 h-4 text-[#41B349]" />
-                <span>THE TECH SOLUTIONOR ADVANTAGE</span>
-              </SectionBadge>
-            </div>
-            <h2 className="font-display uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-[#0D0F12] mb-4">
-              Why Top Agencies &amp; <HighlightWord>Consultancies Partner With Us</HighlightWord>
-            </h2>
-            <p className="font-jakarta text-[#4A5568] text-sm sm:text-base leading-relaxed">
-              We treat our partners as true business allies. From transparent financial terms to elite engineering execution, our platform is built to make your partnership frictionless and profitable.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {valueProps.map((vp, index) => (
-              <div 
-                key={index}
-                className="bg-gray-50/60 rounded-3xl p-6 sm:p-7 border border-gray-200/80 hover:bg-white hover:border-[#41B349]/40 hover:shadow-md transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-2xs border border-gray-100 flex items-center justify-center mb-5">
-                  {vp.icon}
-                </div>
-                <h3 className="font-display uppercase tracking-tight text-base sm:text-lg text-[#0D0F12] mb-2">
-                  {vp.title}
-                </h3>
-                <p className="font-jakarta text-[#4A5568] text-xs sm:text-sm leading-relaxed">
-                  {vp.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================
-          4. HOW IT WORKS (4-STEP ONBOARDING)
-         ======================================================== */}
-      <section className="w-full py-16 sm:py-20 md:py-24 bg-gray-50/70 font-jakarta">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-4 sm:mb-5 flex justify-center">
-              <SectionBadge variant="light">
-                <Clock className="w-4 h-4 text-[#41B349]" />
-                <span>FAST &amp; FRICTIONLESS</span>
-              </SectionBadge>
-            </div>
-            <h2 className="font-display uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-[#0D0F12] mb-4">
-              How Our <HighlightWord>Partnership Works</HighlightWord>
-            </h2>
-            <p className="font-jakarta text-[#4A5568] text-sm sm:text-base leading-relaxed">
-              Get up and running in 4 clear, transparent steps. From application to kickoff in under 48 hours.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {steps.map((st, idx) => (
-              <div 
-                key={idx}
-                className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-2xs relative flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#41B349]/15 text-[#41B349] font-display text-lg font-black flex items-center justify-center mb-5">
-                    {st.step}
-                  </div>
-                  <h3 className="font-display uppercase tracking-tight text-base sm:text-lg text-[#0D0F12] mb-2">
-                    {st.title}
-                  </h3>
-                  <p className="font-jakarta text-[#4A5568] text-xs sm:text-[13px] leading-relaxed">
-                    {st.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================
-          5. FREQUENTLY ASKED QUESTIONS (Matching Home/Site FAQ UI)
-         ======================================================== */}
-      <Faq title="Frequently Asked Questions (FAQs)" faqs={faqs} />
-
-      <section id="partner-inquiries" className="w-full bg-white py-16 font-jakarta sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-gray-800 bg-[#0D0F12] p-8 text-white shadow-xl sm:p-12 md:p-14">
-            <div className="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-transparent via-[#41B349] to-transparent opacity-90" />
-            <div className="relative z-10 max-w-2xl">
-              <div className="mb-4"><SectionBadge variant="dark"><Mail className="h-4 w-4 text-[#41B349]" /><span>DIRECT PARTNERSHIP INQUIRIES</span></SectionBadge></div>
-              <h2 className="mb-4 font-display text-2xl uppercase leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">Ready to Grow Together with <HighlightWord>Tech Solutionor?</HighlightWord></h2>
-              <p className="mb-8 text-sm leading-relaxed text-gray-300 sm:text-base">Connect directly with our corporate team in Dubai or schedule a strategic briefing to discuss bespoke partner models and commercial opportunities.</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <a href="mailto:info@techsolutionor.com" className="inline-flex items-center gap-2.5 rounded-full bg-[#41B349] px-7 py-3.5 text-xs font-semibold tracking-[-0.01em] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#36963D] sm:text-sm"><Mail className="h-4 w-4" /><span>info@techsolutionor.com</span></a>
-                <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3.5 text-xs font-semibold tracking-[-0.01em] text-white transition-all duration-200 hover:bg-white/20 sm:text-sm"><span>Contact Page</span><ArrowRight className="h-4 w-4" /></Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      </div>
     </div>
   );
+}
+
+function CategoryExplorer({ selectedId, onSelect }) {
+  const selected = PARTNERSHIP_CATEGORIES.find((category) => category.id === selectedId) || PARTNERSHIP_CATEGORIES[0];
+  return <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-8"><div className="space-y-2" role="tablist" aria-label="Partnership categories">{PARTNERSHIP_CATEGORIES.map((category, index) => <button key={category.id} type="button" role="tab" aria-selected={category.id === selected.id} onClick={() => onSelect(category.id)} className={`group flex min-h-[76px] w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition ${category.id === selected.id ? "border-[#41B349] bg-[#1B4E2C] text-white shadow-[0_14px_34px_rgba(27,78,44,0.16)]" : "border-slate-200 bg-white text-slate-800 hover:border-[#41B349]/60 hover:bg-[#f8fcf8]"}`}><span className={`font-display text-xl ${category.id === selected.id ? "text-[#9be7a3]" : "text-[#1B4E2C]"}`}>0{index + 1}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{category.title}</span><span className={`mt-1 block text-xs ${category.id === selected.id ? "text-green-100" : "text-slate-500"}`}>{category.eyebrow}</span></span><ChevronRight className={`size-4 shrink-0 transition-transform ${category.id === selected.id ? "translate-x-1 text-[#9be7a3]" : "text-slate-400"}`} /></button>)}</div><article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.06)] sm:p-8" role="tabpanel" aria-live="polite"><div className="flex flex-wrap items-start justify-between gap-5"><div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2E8234]">{selected.eyebrow}</p><h3 className="mt-2 font-display text-3xl uppercase leading-[1.03] tracking-tight text-slate-900 sm:text-4xl">{selected.title}</h3></div><span className="rounded-full bg-[#41B349]/10 px-3 py-1.5 text-xs font-semibold text-[#1B4E2C]">Selected program</span></div><p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">{selected.summary}</p><div className="mt-7 grid gap-6 border-t border-slate-100 pt-6 sm:grid-cols-2"><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Designed for</p><p className="mt-2 text-sm leading-6 text-slate-700">{selected.audience}</p></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Business model</p><p className="mt-2 text-sm leading-6 text-slate-700">{selected.businessModel}</p></div></div><div className="mt-7 grid gap-6 border-t border-slate-100 pt-6 sm:grid-cols-2"><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Relevant opportunities</p><ul className="mt-3 space-y-2">{selected.opportunities.map((item) => <li key={item} className="flex items-start gap-2 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#41B349]" />{item}</li>)}</ul></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Partner benefits</p><ul className="mt-3 space-y-2">{selected.benefits.map((item) => <li key={item} className="flex items-start gap-2 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#41B349]" />{item}</li>)}</ul></div></div><div className="mt-8 flex flex-wrap gap-3"><Link href={`/agent-partnership?category=${selected.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2E8234] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#256f2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E8234]">Apply for this program <ArrowRight className="size-4" /></Link></div></article></div>;
+}
+
+function ScrollLink({ href, children, className = "" }) { return <a href={href} className={className}>{children}</a>; }
+
+export default function BecomeAPartnerContent() {
+  const [selectedCategory, setSelectedCategory] = useState(PARTNERSHIP_CATEGORIES[0].id);
+  const faqs = [
+    { question: "What is the Tech Solutionor Partnership Program?", answer: "It is a structured way for individuals and companies to connect businesses with Tech Solutionor services, collaborate on delivery, or build approved regional and technology relationships." },
+    { question: "Who can become a partner?", answer: "Independent professionals, consultants, agencies, software houses, technology companies, regional businesses, and other organizations may apply. Each application is reviewed for fit and eligibility." },
+    { question: "Which partnership category should I choose?", answer: "Choose Agency & Referral if you make introductions, White-Label Co-Engineering if you need delivery capacity, Technology & Cloud Integration if you bring technical expertise, or Regional Reseller & Channel Partner if you are building an approved regional service relationship." },
+    { question: "What is the difference between Individual and Company?", answer: "Individual and Company describe who is submitting the application and who will own the relationship. They are applicant types, not partnership categories." },
+    { question: "How do I submit my application?", answer: "Select a category on this page and use its Apply button. You will continue to the existing Agent Partnership application, verify your work email, complete the required details, review the acknowledgements, and submit your electronic signature." },
+    { question: "How does approval work?", answer: "Applications are reviewed by the Tech Solutionor team. Approval, commercial terms, attribution, and any eligible payment conditions are confirmed in the written partnership agreement for the approved relationship." },
+    { question: "How will I access my Agent Portal?", answer: "The Agent Portal is planned. Approved partners will receive access when the portal is available, with modules and permissions assigned by Super Admin." },
+    { question: "Can I create and manage sub-agents?", answer: "Authorized agents may be able to create and manage sub-agents in the planned platform. Access, visibility, and actions will depend on Super Admin permissions and approved policies." },
+    { question: "How are commissions determined?", answer: "Any eligible commission or payment is determined by the written partnership terms for the approved opportunity. This page does not promise a percentage, timeline, or guaranteed earnings." },
+  ];
+
+  return <main className="partner-landing min-h-screen bg-white text-[#111827] max-[639px]:[&_h2]:text-3xl">
+    <section className="relative overflow-hidden bg-white px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-16"><div className="pointer-events-none absolute left-0 top-0 opacity-70"><Image src={TechBg} alt="" width={420} height={420} className="w-[340px]" /></div><TechHeroConstellation /><div className="relative z-10 mx-auto max-w-6xl text-center"><SectionBadge>GLOBAL PARTNERSHIP NETWORK</SectionBadge><h1 className="mx-auto mt-7 max-w-[calc(100vw-2rem)] break-words text-center font-display text-4xl uppercase leading-[0.94] tracking-[-0.035em] text-[#0D0F12] min-[420px]:text-5xl sm:max-w-5xl sm:text-7xl md:text-8xl lg:text-[92px]">Grow With Us.<br /><span className="text-[#1B4E2C]">Build Your Business.</span></h1><p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">Partner with Tech Solutionor to unlock new business opportunities, expand your service capabilities, and deliver innovative technology solutions to your clients.</p><div className="mt-9 flex flex-wrap justify-center gap-3"><ScrollLink href="#partner-tracks" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#2E8234] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_rgba(46,130,52,0.2)] transition hover:bg-[#256f2c]">Explore partnership programs <ArrowRight className="size-4" /></ScrollLink></div><div className="mx-auto mt-14 grid max-w-4xl gap-3 text-left sm:grid-cols-3"><div className="rounded-xl border border-slate-200 bg-white p-5"><Handshake className="size-5 text-[#41B349]" /><p className="mt-3 text-sm font-semibold text-slate-900">Four Partnership Models</p><p className="mt-1 text-xs leading-5 text-slate-500">Choose the partnership that aligns with your business goals.</p></div><div className="rounded-xl border border-slate-200 bg-white p-5"><ShieldCheck className="size-5 text-[#41B349]" /><p className="mt-3 text-sm font-semibold text-slate-900">Technology Expertise</p><p className="mt-1 text-xs leading-5 text-slate-500">Expand your capabilities with our diverse technology solutions.</p></div><div className="rounded-xl border border-slate-200 bg-white p-5"><LayoutDashboard className="size-5 text-[#41B349]" /><p className="mt-3 text-sm font-semibold text-slate-900">Long-Term Collaboration</p><p className="mt-1 text-xs leading-5 text-slate-500">Build lasting business relationships through shared expertise and growth opportunities.</p></div></div></div></section>
+    <section id="partner-tracks" className="scroll-mt-20 bg-white px-5 py-16 sm:px-8 sm:py-24"><div className="mx-auto max-w-6xl"><div className="mb-10 max-w-3xl"><SectionBadge icon={<Layers3 className="size-4" />}>EXPLORE OUR PROGRAMS</SectionBadge><h2 className="mt-5 font-display text-4xl uppercase leading-[1.02] tracking-tight text-[#0D0F12] sm:text-5xl">Choose the partnership <HighlightWord>that fits you.</HighlightWord></h2><p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">Explore our four partnership programs and find the right opportunity for your business, expertise, and growth ambitions.</p></div><CategoryExplorer selectedId={selectedCategory} onSelect={setSelectedCategory} /></div></section>
+    <section className="bg-white px-5 py-16 sm:px-8 sm:py-24"><div className="mx-auto max-w-6xl"><div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end"><div><SectionBadge icon={<ShieldCheck className="size-4" />}>WHY PARTNER WITH US</SectionBadge><h2 className="mt-5 font-display text-4xl uppercase leading-[1.02] tracking-tight text-[#0D0F12] sm:text-5xl">Build with a team that <HighlightWord>grows with you.</HighlightWord></h2></div><p className="max-w-2xl text-base leading-7 text-slate-600">At Tech Solutionor, we believe successful partnerships are built on trust, shared expertise, and mutual growth. We bring the right technology, talent, and collaborative support to help you expand your business and deliver greater value to your clients.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div className="rounded-xl border border-slate-200 p-5"><Users className="size-5 text-[#41B349]" /><h3 className="mt-4 font-display text-xl uppercase text-slate-900">Business Growth</h3><p className="mt-2 text-sm leading-6 text-slate-600">Unlock new business opportunities, expand your service offerings, and reach a wider client base.</p></div><div className="rounded-xl border border-slate-200 p-5"><Code2 className="size-5 text-[#41B349]" /><h3 className="mt-4 font-display text-xl uppercase text-slate-900">Technology Expertise</h3><p className="mt-2 text-sm leading-6 text-slate-600">Access expertise across web development, mobile applications, custom software, UI/UX design, cloud solutions, and digital marketing.</p></div><div className="rounded-xl border border-slate-200 p-5"><LockKeyhole className="size-5 text-[#41B349]" /><h3 className="mt-4 font-display text-xl uppercase text-slate-900">Transparent Collaboration</h3><p className="mt-2 text-sm leading-6 text-slate-600">Build trusted business relationships with clearly defined responsibilities, confidentiality, and mutually agreed commercial terms.</p></div><div className="rounded-xl border border-slate-200 p-5"><BarChart3 className="size-5 text-[#41B349]" /><h3 className="mt-4 font-display text-xl uppercase text-slate-900">Reliable Delivery</h3><p className="mt-2 text-sm leading-6 text-slate-600">Collaborate with a dedicated technology team that supports your projects from initial discovery to successful delivery.</p></div></div></div></section>
+    <section className="bg-white px-5 py-16 sm:px-8 sm:py-24"><div className="mx-auto max-w-6xl"><div className="mb-10 max-w-3xl"><SectionBadge icon={<Link2 className="size-4" />}>HOW PARTNERSHIP WORKS</SectionBadge><h2 className="mt-5 font-display text-4xl uppercase leading-[1.02] tracking-tight text-[#0D0F12] sm:text-5xl">A clear path from <HighlightWord>interest to growth.</HighlightWord></h2><p className="mt-4 text-base leading-7 text-slate-600">Start your partnership journey with Tech Solutionor through a simple, structured process designed to help you connect, collaborate, and grow your business.</p></div><div className="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">{processSteps.map(([number, title, description]) => <div key={number} className="relative border-l-2 border-[#ccebd0] pl-5"><span className="font-display text-3xl text-[#41B349]">{number}</span><h3 className="mt-2 font-display text-xl uppercase tracking-tight text-slate-900">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p><span className="absolute -left-[5px] top-3 size-2 rounded-full bg-[#41B349]" /></div>)}</div></div></section>
+    <Faq title="Frequently Asked Questions (FAQs)" faqs={faqs} />
+    <section className="bg-white px-5 py-16 sm:px-8 sm:py-24"><div className="mx-auto max-w-5xl"><div className="relative overflow-hidden rounded-[28px] bg-[#1B4E2C] p-8 text-white sm:p-12 md:p-14"><div className="relative z-10 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9be7a3]">Ready to grow together</p><h2 className="mt-4 font-display text-4xl uppercase leading-[1.02] tracking-tight sm:text-5xl">Your network. Your business. <span className="text-[#9be7a3]">Your next opportunity.</span></h2><p className="mt-5 text-sm leading-6 text-green-50 sm:text-base">Explore the available programs, choose the one that fits, and continue to the dedicated application page when you are ready.</p><div className="mt-8 flex flex-wrap gap-3"><ScrollLink href="#partner-tracks" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#1B4E2C] transition hover:bg-green-50">Explore programs <ArrowRight className="size-4" /></ScrollLink><Link href={`/agent-partnership?category=${selectedCategory}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Apply for selected program <ArrowRight className="size-4" /></Link></div></div></div></div></section>
+  </main>;
 }

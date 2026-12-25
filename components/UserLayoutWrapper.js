@@ -15,8 +15,9 @@ import GetInTouch from '@/app/_components/Home/GetInTouch/GetInTouch';
 export default function UserLayoutWrapper({ children }) {
   const pathname = usePathname();
   const isAdmin = Boolean(pathname && pathname.startsWith('/admin'));
+  const isPartnerPortal = Boolean(pathname && pathname.startsWith('/partner'));
   const isWAMarketing = Boolean(pathname && (pathname.startsWith('/wamarketing-tool') || pathname.startsWith('/wamarketingtool')));
-  const hideGlobalLayout = isAdmin || isWAMarketing;
+  const hideGlobalLayout = isAdmin || isWAMarketing || isPartnerPortal;
 
   return (
     <LanguageProvider>
