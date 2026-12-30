@@ -11,7 +11,7 @@ export async function POST(request, context) {
     return await dispatchApiRoute('POST', request, context?.params);
   } catch (err) {
     console.error('[route.js POST ERROR]:', err);
-    return new Response(JSON.stringify({ error: err.message, stack: err.stack }), {
+    return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });

@@ -11,13 +11,11 @@ export default function Layout({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
 
   useEffect(() => {
-    const checkAuth = () => {
-      const token = typeof window !== "undefined" ? localStorage.getItem("jwt") : null;
-      setIsAuthenticated(!!token);
-    };
-    checkAuth();
-    window.addEventListener("storage", checkAuth);
-    return () => window.removeEventListener("storage", checkAuth);
+    let cancelled = false;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((res) => { if (!cancelled) setIsAuthenticated(res.ok); })
+      .catch(() => { if (!cancelled) setIsAuthenticated(false); });
+    return () => { cancelled = true; };
   }, []);
 
   // The login page should never show the sidebar or admin layout

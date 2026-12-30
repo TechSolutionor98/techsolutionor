@@ -50,3 +50,12 @@ next-env.d.ts
 
 # Local phase screenshots and test artifacts
 /output/
+
+# Private uploads (resumes / hire documents) — never commit, never public
+/private-uploads/
+/public/uploads/resumes/
+/public/uploads/hire-documents/
+# Local scratch/test scripts may contain credentials — never commit new ones
+/scratch/
+
+!.env.example

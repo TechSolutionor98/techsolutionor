@@ -27,11 +27,10 @@ export default function LoginPage() {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
-        const { token, user } = data;
-        localStorage.setItem("jwt", token);
-        localStorage.setItem("user", JSON.stringify(user || { role: 'super_admin' }));
-        const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
-        document.cookie = `jwt=${token}; path=/; max-age=604800; SameSite=Lax${isHttps ? "; Secure" : ""}`;
+        const { user } = data;
+        // Session token lives only in the httpOnly cookie set by the server.
+        localStorage.removeItem("jwt");
+        localStorage.setItem("user", JSON.stringify(user || {}));
         window.location.href = "/admin"; // Force reload and navigate to admin
       } else {
         setError(data?.error || "Invalid email or password");
