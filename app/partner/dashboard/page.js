@@ -31,7 +31,7 @@ export default async function PartnerDashboardPage() {
           {[
             ['Account reference', safe.accountReference],
             ['Applicant type', safe.applicantType === 'company' ? 'Company' : 'Individual'],
-            ['Partnership category', safe.categoryId],
+            ['Partnership category', safe.categoryLabel || safe.categoryId],
             ['Account role', safe.role === 'sub_agent' ? 'Sub-Agent' : 'Agent'],
             ['Account status', safe.status],
             ['Email', safe.email],

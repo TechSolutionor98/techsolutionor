@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -103,9 +103,9 @@ function ScrollLink({ href, children, className = "" }) { return <a href={href} 
 export default function BecomeAPartnerContent() {
   const [selectedCategory, setSelectedCategory] = useState(PARTNERSHIP_CATEGORIES[0].id);
   const faqs = [
-    { question: "What is the Tech Solutionor Partnership Program?", answer: "It is a structured way for individuals and companies to connect businesses with Tech Solutionor services, collaborate on delivery, or build approved regional and technology relationships." },
-    { question: "Who can become a partner?", answer: "Independent professionals, consultants, agencies, software houses, technology companies, regional businesses, and other organizations may apply. Each application is reviewed for fit and eligibility." },
-    { question: "Which partnership category should I choose?", answer: "Choose Agency & Referral if you make introductions, White-Label Co-Engineering if you need delivery capacity, Technology & Cloud Integration if you bring technical expertise, or Regional Reseller & Channel Partner if you are building an approved regional service relationship." },
+    { question: "What is the Tech Solutionor Partnership Program?", answer: "It is a structured way for individuals and companies to connect businesses with Tech Solutionor services, collaborate on product and engineering work, build integrations, or deliver agency projects together." },
+    { question: "Who can become a partner?", answer: "Independent professionals, agents, agencies, software houses, development teams, product companies, API providers, and other organizations may apply. Each application is reviewed for fit and eligibility." },
+    { question: "Which partnership category should I choose?", answer: "Choose Agents & Companies for business referrals and client acquisition, Software Builders for software engineering and collaborative product development, Product & API Integration Partners for integrations and API connectivity, or Agency Partnerships for white-label services, outsourcing, and long-term agency collaboration." },
     { question: "What is the difference between Individual and Company?", answer: "Individual and Company describe who is submitting the application and who will own the relationship. They are applicant types, not partnership categories." },
     { question: "How do I submit my application?", answer: "Select a category on this page and use its Apply button. You will continue to the existing Agent Partnership application, verify your work email, complete the required details, review the acknowledgements, and submit your electronic signature." },
     { question: "How does approval work?", answer: "Applications are reviewed by the Tech Solutionor team. Approval, commercial terms, attribution, and any eligible payment conditions are confirmed in the written partnership agreement for the approved relationship." },

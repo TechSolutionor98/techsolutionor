@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, BadgeCheck, Building2, ChevronDown, CircleAlert, Clock3, Eraser, FileSignature, Landmark, LoaderCircle, MailCheck, ShieldCheck, UserRound, X } from "lucide-react";
 import { COUNTRY_DIAL_CODES } from "@/lib/country-phone";
 import { isWorkEmail, nationalPhone, partnerCountry, validatePartnerPhone } from "@/lib/partner-profile";
-import { PARTNERSHIP_CATEGORIES, PARTNERSHIP_CATEGORY_BY_ID } from "./partnershipCategories";
+import { PARTNERSHIP_CATEGORIES, PARTNERSHIP_CATEGORY_BY_ID, isNewPartnershipCategory } from "./partnershipCategories";
 import { APPLICANT_TYPES, COMPANY_FIELDS, INDIVIDUAL_FIELDS, getCategoryFields } from "./partnerApplicationConfig";
 import usePartnerEmail from "./usePartnerEmail";
 
@@ -69,7 +69,7 @@ function SignaturePad({ value, onChange, onBlur, error }) {
 function isValidIban(value) { const iban = value.replace(/\s/g, "").toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false; const rearranged = iban.slice(4) + iban.slice(0, 4); let remainder = 0; for (const character of rearranged) { const digits = /[A-Z]/.test(character) ? String(character.charCodeAt(0) - 55) : character; for (const digit of digits) remainder = (remainder * 10 + Number(digit)) % 97; } return remainder === 1; }
 function validateField(name, rawValue, form) {
   const value = typeof rawValue === "string" ? rawValue.trim() : rawValue;
-  if (name === "categoryId" && !PARTNERSHIP_CATEGORY_BY_ID[value]) return "Choose a partnership program before continuing.";
+  if (name === "categoryId" && !isNewPartnershipCategory(value)) return "Choose a partnership program before continuing.";
   const requiredFields = ["fullName", "email", "phone", "country"]; if (form.applicantType === "company") requiredFields.push("companyName", "jobTitle");
   if (name === "signature") return /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(value) ? "" : "Draw your signature in the box above before submitting.";
   if (name === "email" && value && !isWorkEmail(value)) return "Enter a valid email address, such as name@example.com.";
@@ -86,7 +86,7 @@ function validateField(name, rawValue, form) {
 }
 
 export default function PartnerApplicationForm({ agentPartnership = false, selectedCategory = null, requestedCategory = "" }) {
-  const validRequestedCategory = PARTNERSHIP_CATEGORY_BY_ID[requestedCategory] ? requestedCategory : "";
+  const validRequestedCategory = isNewPartnershipCategory(requestedCategory) ? requestedCategory : "";
   const [form, setForm] = useState(() => ({ ...initialForm, categoryId: selectedCategory?.id || validRequestedCategory })); const [step, setStep] = useState(1); const [error, setError] = useState(""); const [submitting, setSubmitting] = useState(false); const [success, setSuccess] = useState(false); const [submissionId, setSubmissionId] = useState(""); const [fieldErrors, setFieldErrors] = useState({}); const [touchedFields, setTouchedFields] = useState({}); const [showCategoryPicker, setShowCategoryPicker] = useState(false);
   const category = PARTNERSHIP_CATEGORY_BY_ID[form.categoryId] || null; const country = partnerCountry(form.country); const verification = usePartnerEmail(form.email); const headerRef = useRef(null); const verificationDialog = useRef(null); const codeInput = useRef(null);
   useEffect(() => { if (!form.categoryId && selectedCategory?.id) setForm((current) => ({ ...current, categoryId: selectedCategory.id })); }, [selectedCategory, form.categoryId]); useEffect(() => { if (verificationDialog.current?.open && verification.sent && !verification.busy) { codeInput.current?.focus(); codeInput.current?.select(); } }, [verification.sent, verification.busy]);
