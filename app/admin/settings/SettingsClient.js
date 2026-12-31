@@ -1,6 +1,7 @@
 "use client"
 import React, { useState } from 'react';
 import { BarChart3, Code, Blocks, Plus, Trash2 } from 'lucide-react';
+import Toast from '@/components/Admin/Toast';
 
 const PixelCard = ({ icon, iconBg, iconColor, title, subtitle, inputLabel, fieldName, fieldValue, headFieldName, headFieldValue, bodyFieldName, bodyFieldValue, placeholder, helperText, handleChange, active }) => (
   <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm flex flex-col mb-6">
@@ -95,6 +96,7 @@ export default function SettingsClient({ initialSettings = {}, apiBase = '' }) {
   const [settings, setSettings] = useState(initialSettings);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [toast, setToast] = useState(null);
 
   const baseUrl = apiBase || '';
 
@@ -131,10 +133,43 @@ export default function SettingsClient({ initialSettings = {}, apiBase = '' }) {
       thirdPartyApps: prev.thirdPartyApps.filter(app => app.id !== id)
     }));
   };
-
   const handleSave = async () => {
     setLoading(true);
     setMessage('');
+    setToast(null);
+
+    // Validation: check every field before saving
+    const missing = [];
+    const gaId = (settings.googleAnalyticsId || '').trim();
+    const gtmId = (settings.googleTagManagerId || '').trim();
+    const fbPixelId = (settings.facebookPixelId || '').trim();
+
+    if (gaId && !/^G-[A-Z0-9]+$/i.test(gaId)) {
+      missing.push('Google Analytics ID must look like G-XXXXXXXXXX');
+    }
+    if (gtmId && !/^GTM-[A-Z0-9]+$/i.test(gtmId)) {
+      missing.push('Google Tag Manager ID must look like GTM-XXXXXXX');
+    }
+    if (fbPixelId && !/^[0-9]+$/.test(fbPixelId)) {
+      missing.push('Facebook Pixel ID must contain numbers only');
+    }
+    (settings.thirdPartyApps || []).forEach((app, index) => {
+      if (!(app.name || '').trim()) {
+        missing.push('Third-Party App #' + (index + 1) + ': app name is required');
+      }
+      if (app.active && !(app.headCode || '').trim() && !(app.bodyCode || '').trim()) {
+        missing.push('Third-Party App #' + (index + 1) + ': add Header Code or Body Code when the app is active');
+      }
+    });
+
+    if (missing.length > 0) {
+      const msg = missing[0] + (missing.length > 1 ? ' (+' + (missing.length - 1) + ' more)' : '');
+      setMessage(msg);
+      setToast({ message: msg, type: 'error' });
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch(`${baseUrl}/api/settings`, {
         method: 'POST',
@@ -147,11 +182,15 @@ export default function SettingsClient({ initialSettings = {}, apiBase = '' }) {
         throw new Error(error.error || 'Failed to save settings');
       }
 
-      setMessage('Settings saved successfully!');
+      const msg = 'Settings saved successfully!';
+      setMessage(msg);
+      setToast({ message: msg, type: 'success' });
       setTimeout(() => setMessage(''), 3000);
     } catch (err) {
       console.error(err);
-      setMessage('Failed to save settings: ' + err.message);
+      const msg = 'Failed to save settings: ' + err.message;
+      setMessage(msg);
+      setToast({ message: msg, type: 'error' });
       setTimeout(() => setMessage(''), 5000);
     } finally {
       setLoading(false);
@@ -160,8 +199,10 @@ export default function SettingsClient({ initialSettings = {}, apiBase = '' }) {
 
 
 
+
   return (
     <div className="w-full p-6 bg-white rounded-xl shadow-lg">
+      <Toast message={toast?.message} type={toast?.type} onClose={() => setToast(null)} />
       {message && (
         <div
           className={`mb-6 rounded-md px-4 py-3 text-center font-medium
@@ -419,3 +460,5 @@ export default function SettingsClient({ initialSettings = {}, apiBase = '' }) {
     </div>
   );
 }
+
+

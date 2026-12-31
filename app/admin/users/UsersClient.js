@@ -16,6 +16,7 @@ import {
   FiCheckSquare,
   FiSquare
 } from 'react-icons/fi';
+import Toast from '@/components/Admin/Toast';
 import { 
   ADMIN_PAGE_SECTIONS, 
   ALL_ADMIN_PAGE_PATHS, 
@@ -39,6 +40,7 @@ export default function UsersClient({ initialUsers = [], websites = [], apiBase 
 
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
+  const [toast, setToast] = useState(null);
   
   // Create User Form State
   const [form, setForm] = useState({ 
@@ -71,6 +73,7 @@ export default function UsersClient({ initialUsers = [], websites = [], apiBase 
   const showMsg = (msg, type) => {
     setMessage(msg);
     setMessageType(type);
+    setToast({ message: msg, type: type === 'success' ? 'success' : 'error' });
     setTimeout(() => setMessage(''), 4500);
   };
 
@@ -351,6 +354,7 @@ export default function UsersClient({ initialUsers = [], websites = [], apiBase 
 
   return (
     <div className="space-y-6">
+      <Toast message={toast?.message} type={toast?.type} onClose={() => setToast(null)} />
       {message && (
         <div className={`rounded-md px-4 py-3 text-sm font-medium flex items-center gap-2 transition-all ${
           messageType === 'success' ? 'bg-green-100 text-green-700 border border-green-300' : 'bg-red-100 text-red-700 border border-red-300'
@@ -1052,3 +1056,4 @@ export default function UsersClient({ initialUsers = [], websites = [], apiBase 
     </div>
   );
 }
+
