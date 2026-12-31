@@ -1,22 +1,47 @@
 "use client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import Toast from "@/components/Admin/Toast";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [toast, setToast] = useState(null);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const [loading, setLoading] = useState(false);
+  const showError = useCallback((message) => {
+    setError(message);
+    setToast({ message, type: "error" });
+  }, []);
+
+  function validate() {
+    const cleanEmail = email.trim();
+    if (!cleanEmail) return "Please enter your email address.";
+    if (!EMAIL_RE.test(cleanEmail)) return "Please enter a valid email address.";
+    if (!password) return "Please enter your password.";
+    if (password.length < 6) return "Password must be at least 6 characters.";
+    return null;
+  }
 
   async function handleLogin(e) {
     e.preventDefault();
     setError("");
-    setLoading(true);
+    setToast(null);
 
+    // Client-side security checks before sending credentials
+    const validationError = validate();
+    if (validationError) {
+      showError(validationError);
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
@@ -27,18 +52,28 @@ export default function LoginPage() {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
-        const { token, user } = data;
-        localStorage.setItem("jwt", token);
-        localStorage.setItem("user", JSON.stringify(user || { role: 'super_admin' }));
-        const isHttps = typeof window !== "undefined" && window.location.protocol === "https:";
-        document.cookie = `jwt=${token}; path=/; max-age=604800; SameSite=Lax${isHttps ? "; Secure" : ""}`;
+        const { user } = data;
+        // Session token lives only in the httpOnly cookie set by the server.
+        localStorage.removeItem("jwt");
+        localStorage.setItem("user", JSON.stringify(user || {}));
         window.location.href = "/admin"; // Force reload and navigate to admin
+        return;
+      }
+
+      // Never reveal whether the email exists: server returns a generic message.
+      if (res.status === 401) {
+        showError("Invalid email or password. Please check your credentials and try again.");
+      } else if (res.status === 429) {
+        const wait = data?.retryAfter ? ` Try again in ${data.retryAfter} seconds.` : " Please try again later.";
+        showError("Too many failed login attempts." + wait);
+      } else if (res.status === 503) {
+        showError("Server authentication is not configured. Please contact the administrator.");
       } else {
-        setError(data?.error || "Invalid email or password");
+        showError(data?.error || "Login failed. Please try again.");
       }
     } catch (err) {
       console.error("Login request failed:", err);
-      setError("Connection error. Please check your network and try again.");
+      showError("Connection error. Please check your network and try again.");
     } finally {
       setLoading(false);
     }
@@ -52,8 +87,10 @@ export default function LoginPage() {
       justifyContent: "center",
     //   background: "linear-gradient(135deg, #20507C 0%, #0e6b50 100%)"
     }}>
+      <Toast message={toast?.message} type={toast?.type} onClose={() => setToast(null)} />
       <form
         onSubmit={handleLogin}
+        noValidate
         style={{
           background: "#fff",
           padding: "40px 32px",
@@ -71,6 +108,7 @@ export default function LoginPage() {
           placeholder="Email"
           value={email}
           required
+          autoComplete="username"
           onChange={e => setEmail(e.target.value)}
           style={{
             width: "100%",
@@ -88,6 +126,7 @@ export default function LoginPage() {
             placeholder="Password"
             value={password}
             required
+            autoComplete="current-password"
             onChange={e => setPassword(e.target.value)}
             style={{
               width: "100%",
@@ -145,7 +184,6 @@ export default function LoginPage() {
             {error}
           </div>
         )}
-
       </form>
     </div>
   );

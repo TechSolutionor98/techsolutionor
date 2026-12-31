@@ -151,10 +151,10 @@ export default function SeoEditorClient({ initialSeo, routeId, routePath, apiBas
           console.error("Failed to parse user session:", e);
         }
       } else {
-        const token = localStorage.getItem("jwt");
-        if (token) {
-          setCurrentUser({ name: "Super Admin", role: "super_admin" });
-        }
+        fetch("/api/auth/session", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => { if (data?.user) setCurrentUser(data.user); })
+          .catch(() => {});
       }
     }
   }, []);
@@ -398,11 +398,7 @@ export default function SeoEditorClient({ initialSeo, routeId, routePath, apiBas
         metaKeywords: keywordsInput.split(',').map(k => k.trim()).filter(Boolean),
       };
 
-      const token = typeof window !== 'undefined' ? localStorage.getItem('jwt') : null;
       const headers = { 'Content-Type': 'application/json' };
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
 
       const res = await fetch(`${apiBase || ''}/api/cms/seo`, {
         method: 'POST',
@@ -439,11 +435,7 @@ export default function SeoEditorClient({ initialSeo, routeId, routePath, apiBas
     setLoading(true);
     setMessage('');
     try {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('jwt') : null;
       const headers = {};
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
 
       const queryParams = new URLSearchParams({
         id: seo._id || routeId,

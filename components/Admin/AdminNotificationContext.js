@@ -91,7 +91,7 @@ export function AdminNotificationProvider({ children }) {
   const fetchNotifications = useCallback(async (isSilent = false) => {
     try {
       // Do not poll if admin is not authenticated
-      if (typeof window !== 'undefined' && !localStorage.getItem('jwt')) {
+      if (typeof window !== 'undefined' && !localStorage.getItem('user')) {
         setLoading(false);
         return;
       }

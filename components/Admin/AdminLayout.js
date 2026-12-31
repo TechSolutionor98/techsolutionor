@@ -140,10 +140,10 @@ function AdminLayoutContent({ children, title = '' }) {
           console.error("Failed to parse user details:", e);
         }
       } else {
-        const token = localStorage.getItem("jwt");
-        if (token) {
-          setCurrentUser({ name: "Super Admin", role: "super_admin", allowedPages: ["*"] });
-        }
+        fetch("/api/auth/session", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => { if (data?.user) setCurrentUser(data.user); })
+          .catch(() => {});
       }
     }
     setLoading(false);

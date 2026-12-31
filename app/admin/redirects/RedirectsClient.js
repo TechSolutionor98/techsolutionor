@@ -35,10 +35,10 @@ export default function RedirectsClient({ initialRedirects = [], apiBase, initia
           console.error("Failed to parse user session:", e);
         }
       } else {
-        const token = localStorage.getItem("jwt");
-        if (token) {
-          setCurrentUser({ name: "Super Admin", role: "super_admin" });
-        }
+        fetch("/api/auth/session", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => { if (data?.user) setCurrentUser(data.user); })
+          .catch(() => {});
       }
     }
   }, []);
