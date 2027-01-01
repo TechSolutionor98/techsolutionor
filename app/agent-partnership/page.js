@@ -1,4 +1,5 @@
 import PartnerApplicationForm from '../become-a-partner/PartnerApplicationForm';
+import AgentPartnershipForm from '../become-a-partner/AgentPartnershipForm';
 import { PARTNERSHIP_CATEGORY_BY_ID } from '@/app/become-a-partner/partnershipCategories';
 
 export const metadata = {
@@ -9,18 +10,25 @@ export const metadata = {
   },
 };
 
+const AGENTS_CATEGORY_ID = 'agents-and-companies';
+
 export default async function AgentPartnershipPage({ searchParams }) {
   const params = await searchParams;
   const requestedCategory = typeof params?.category === 'string' ? params.category : '';
   const selectedCategory = PARTNERSHIP_CATEGORY_BY_ID[requestedCategory] || null;
+  const useAgentFlow = requestedCategory === AGENTS_CATEGORY_ID;
 
   return (
     <main className="min-h-screen bg-white">
-      <PartnerApplicationForm
-        agentPartnership
-        selectedCategory={selectedCategory}
-        requestedCategory={requestedCategory}
-      />
+      {useAgentFlow ? (
+        <AgentPartnershipForm selectedCategory={selectedCategory} />
+      ) : (
+        <PartnerApplicationForm
+          agentPartnership
+          selectedCategory={selectedCategory}
+          requestedCategory={requestedCategory}
+        />
+      )}
     </main>
   );
 }
